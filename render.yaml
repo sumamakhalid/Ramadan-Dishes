@@ -1,0 +1,47 @@
+# Render Blueprint for the backend (free plan). The database is on Neon.
+services:
+  - type: web
+    name: ramadan-dishes
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Ramadan Dishes
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      # Neon connection string; entered in the Render dashboard, never committed.
+      - key: DB_URL
+        sync: false
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      # Render wipes its own disk whenever it sleeps, so pictures live in the database.
+      - key: PUBLIC_DISK_DRIVER
+        value: database
+      - key: MAIL_MAILER
+        value: log
+      - key: CONTACT_EMAIL
+        sync: false
+      # Ask the Chef; key from console.groq.com, entered in the Render dashboard.
+      - key: GROQ_API_KEY
+        sync: false

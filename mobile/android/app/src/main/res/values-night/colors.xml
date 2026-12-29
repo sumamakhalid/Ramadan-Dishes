@@ -1,0 +1,4 @@
+<resources>
+    <!-- Launch screen background in dark mode; matches darkColors.background. -->
+    <color name="bootsplash_background">#131017</color>
+</resources>

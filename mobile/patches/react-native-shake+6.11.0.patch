@@ -1,0 +1,14 @@
+diff --git a/node_modules/react-native-shake/android/src/main/java/com/shake/CustomShakeDetector.kt b/node_modules/react-native-shake/android/src/main/java/com/shake/CustomShakeDetector.kt
+index faca7a0..a630383 100644
+--- a/node_modules/react-native-shake/android/src/main/java/com/shake/CustomShakeDetector.kt
++++ b/node_modules/react-native-shake/android/src/main/java/com/shake/CustomShakeDetector.kt
+@@ -10,7 +10,8 @@ import java.util.concurrent.TimeUnit
+ public class CustomShakeDetector(
+   private val shakeListener: ShakeListener,
+   private val requiredForce: Float = DEFAULT_REQUIRED_FORCE,
+-  private val numShakesThreshold: Int = 8,
++  // Ramadan Dishes: 8 direction changes needed a very hard shake on real phones; 4 = two quick back-and-forth shakes.
++  private val numShakesThreshold: Int = 4,
+ ) : SensorEventListener {
+ 
+   private var accelerationX = 0f

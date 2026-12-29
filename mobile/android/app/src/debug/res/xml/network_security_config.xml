@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG BUILDS ONLY: allow plain HTTP so the app can reach the local Laravel
+  server (10.0.2.2 on the emulator, or your computer's LAN IP on a phone).
+  Release builds use the default config, which blocks cleartext traffic.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

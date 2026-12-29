@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.git
+.ai
+.claude
+.mcp.json
+node_modules
+vendor
+tests
+bootstrap/cache/*.php
+database/*.sqlite*
+public/storage
+public/hot
+storage/app
+storage/framework
+storage/logs
