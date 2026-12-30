@@ -215,4 +215,9 @@ return [
     ['tea', 'Black Tea', 'other', '🍵', false, false],
     ['green-tea', 'Kashmiri or Green Tea', 'other', '🍵', false, false],
     ['pancake-mix', 'Pancake Mix', 'other', '🥞', false, false],
+    ['dry-mango-powder', 'Dry Mango Powder', 'spices', '🥭', false, false],
+    ['black-salt', 'Black Salt', 'spices', '🧂', false, false],
+    ['garlic-powder', 'Garlic Powder', 'spices', '🧄', false, false],
+    ['rice-flour', 'Rice Flour', 'grains_dairy', '🍚', false, false],
+    ['olives', 'Olives', 'other', '🫒', false, false],
 ];
