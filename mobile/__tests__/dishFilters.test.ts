@@ -3,7 +3,15 @@ import { filterDishes, fromCuisines, pickedCuisines, pickRandom } from '../src/u
 import { countMeals } from '../src/utils/interests';
 
 const dish = (id: number, cuisine: string, change: Partial<CatalogueDish> = {}) =>
-  ({ id, cuisine, is_vegetarian: false, total_time: 60, categories: ['dinner'], ...change } as CatalogueDish);
+  ({
+    id,
+    cuisine,
+    is_vegetarian: false,
+    total_time: 60,
+    categories: ['dinner'],
+    foods: [],
+    ...change,
+  } as CatalogueDish);
 
 const DISHES = [
   dish(1, 'pakistani'),
@@ -12,6 +20,12 @@ const DISHES = [
   dish(4, 'thai'),
 ];
 const ids = (dishes: CatalogueDish[]) => dishes.map(({ id }) => id);
+
+it('finds dishes by category or by kind of food', () => {
+  const tea = dish(5, 'pakistani', { categories: ['breakfast'], foods: ['drinks'] });
+  expect(ids(filterDishes([...DISHES, tea], {}, 'drinks'))).toEqual([5]);
+  expect(ids(filterDishes([...DISHES, tea], {}, 'breakfast'))).toEqual([5]);
+});
 
 describe('only the countries someone picked', () => {
   it('reads them from the interests', () => {

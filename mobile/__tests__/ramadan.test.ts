@@ -11,7 +11,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 
 import { useSuggestionHistoryStore } from '../src/store/suggestionHistoryStore';
 import type { DishListItem } from '../src/types/api';
-import { dishOfTheDay, mealForTime, ofIftarType, pickSuggestion } from '../src/utils/ramadan';
+import { dishOfTheDay, mealForTime, ofIftarType, pickSuggestion, iftarFood } from '../src/utils/ramadan';
 
 const DAY = 24 * 60 * 60 * 1000;
 const at = (hour: number, minute = 0, day = 10) => new Date(2027, 1, day, hour, minute);
@@ -37,6 +37,15 @@ it('filters iftar dishes by type', () => {
   ] as DishListItem[];
   expect(ofIftarType(iftar, 'drink').map(({ id }) => id)).toEqual([2]);
   expect(ofIftarType(iftar)).toHaveLength(2);
+});
+
+it('keeps sweet dishes and drinks out of iftar', () => {
+  const iftar = [
+    { id: 1, iftar_type: 'sweet' },
+    { id: 3, iftar_type: 'drink' },
+    { id: 2, iftar_type: 'main' },
+  ] as DishListItem[];
+  expect(iftarFood(iftar).map(({ id }) => id)).toEqual([2]);
 });
 
 describe('suggestions', () => {

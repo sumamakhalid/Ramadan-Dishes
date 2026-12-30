@@ -56,6 +56,22 @@
         <li>Lahori Fried Fish: <a href="https://commons.wikimedia.org/wiki/File:Lahori_Fish_Fry.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         <li>Instant Jalebi: <a href="https://commons.wikimedia.org/wiki/File:Jalebi_-_Served_in_a_Plate.JPG">photo</a> by Lion.harvinder, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Caramel Custard: <a href="https://commons.wikimedia.org/wiki/File:Japanese_Caramel_Custard_Pudding,_Purin,_Flan.jpg">photo</a> by Clairenguyen23, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Stuffed Dates: <a href="https://commons.wikimedia.org/wiki/File:Stuffed_Dates_(30297512218).jpg">photo</a> by Ella Olsson, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Keema Kachori: <a href="https://commons.wikimedia.org/wiki/File:Kachori_MA23.jpg">photo</a> by Rajeeb Dutta, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li>Bun Kebab: <a href="https://commons.wikimedia.org/wiki/File:Bun_Kabab.JPG">photo</a> by LunaticFringe97, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Sindhi Biryani: <a href="https://commons.wikimedia.org/wiki/File:Sindhi_Biryani.JPG">photo</a> by Miansari66, Wikimedia Commons, public domain</li>
+        <li>Chicken Yakhni Pulao: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Yakhni_Pulao.jpg">photo</a> by Vilalali, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Karahi: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Karahi_in_Pakistan.jpg">photo</a> by Kskhh, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Malai Tikka: <a href="https://commons.wikimedia.org/wiki/File:Murgh_Malai_Kabab_(Tikka).JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Roghni Naan: <a href="https://commons.wikimedia.org/wiki/File:Roghni_Naan.jpg">photo</a> by SyedaTaleaImam, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Mix Sabzi: <a href="https://commons.wikimedia.org/wiki/File:Sargodha_sabzi_mix.jpg">photo</a> by Hadilicious123, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Keema Macaroni: <a href="https://commons.wikimedia.org/wiki/File:Beef_Keema_with_Elbow_Macaroni.jpg">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Desi Chicken Chow Mein: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Chow_Mein.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Beef Haleem: <a href="https://commons.wikimedia.org/wiki/File:Hyderabadi_haleem.jpg">photo</a> by Mahakeem9680, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Nuggets: <a href="https://commons.wikimedia.org/wiki/File:Chicken_nuggets_on_a_plate.jpg">photo</a> by Jiafei Slay Queen, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Juicy Chicken Burger: <a href="https://commons.wikimedia.org/wiki/File:Home_made_Chicken_Burger.jpg">photo</a> by Ibrahim Husain Meraj, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li>Rooh Afza Milk: <a href="https://commons.wikimedia.org/wiki/File:Rooh_afza.jpg">photo</a> by Pshahma, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Mohabbat ka Sharbat: <a href="https://commons.wikimedia.org/wiki/File:Rooh_Afza_milkshake_with_watermelon_pieces.jpg">photo</a> by Anwesha394, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>

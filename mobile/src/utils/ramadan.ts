@@ -1,7 +1,7 @@
 import type { DishListItem, IftarType, Meal } from '@/types/api';
 
 /** The filters above the iftar list. Main dishes have none; they are under All. */
-export const IFTAR_TYPES = ['snack', 'drink', 'sweet'] as const satisfies readonly IftarType[];
+export const IFTAR_TYPES = ['snack'] as const satisfies readonly IftarType[];
 export type IftarFilter = (typeof IFTAR_TYPES)[number];
 
 const SEHRI_UNTIL_HOUR = 6;
@@ -16,6 +16,10 @@ export function dishOfTheDay<T>(dishes: T[], now = new Date()): T | undefined {
   const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY_MS;
   return dishes[day % dishes.length];
 }
+
+/** Sweet dishes and drinks have their own cards in Explore, so iftar leaves them out: lists, counts and suggestions. */
+export const iftarFood = (dishes: DishListItem[]) =>
+  dishes.filter(dish => dish.iftar_type !== 'sweet' && dish.iftar_type !== 'drink');
 
 export const ofIftarType = (dishes: DishListItem[], type?: IftarType) =>
   type ? dishes.filter(dish => dish.iftar_type === type) : dishes;

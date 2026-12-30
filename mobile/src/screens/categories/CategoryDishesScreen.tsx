@@ -16,20 +16,25 @@ export function CategoryDishesScreen({ navigation, route }: RootStackScreenProps
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const { slug, name } = route.params;
-  const [filters, setFilters] = useState<DishFilters>(() => ({ vegetarian: isVegetarian(), cuisines: myCuisines() }));
+  const { slug, name, unfiltered } = route.params;
+  const [filters, setFilters] = useState<DishFilters>(() =>
+    unfiltered ? {} : { vegetarian: isVegetarian(), cuisines: myCuisines() },
+  );
   const query = useCatalogue();
 
   const dishes = useMemo(() => filterDishes(query.data ?? [], filters, slug), [query.data, filters, slug]);
 
   const header = (
     <View style={styles.header}>
-      <Button
-        title={t('categoryDishes.randomFromCategory')}
-        icon={Dices}
-        onPress={() => navigation.navigate('RandomDish', { category: slug, categoryName: name, ...filters })}
-        testID="random-from-category"
-      />
+      {/* The server picks random dishes by category, and drinks are not one. */}
+      {slug === 'drinks' ? null : (
+        <Button
+          title={t('categoryDishes.randomFromCategory')}
+          icon={Dices}
+          onPress={() => navigation.navigate('RandomDish', { category: slug, categoryName: name, ...filters })}
+          testID="random-from-category"
+        />
+      )}
       <View style={styles.filters}>
         <FilterChips value={filters} onChange={setFilters} showAll />
       </View>

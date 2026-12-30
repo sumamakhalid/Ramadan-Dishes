@@ -27,7 +27,8 @@ export type RootStackParamList = {
   // App
   MainTabs: NavigatorScreenParams<AppTabParamList> | undefined;
   MealDishes: { meal: Meal };
-  CategoryDishes: { slug: string; name?: string };
+  /** `unfiltered` opens with every dish instead of the person's own filters. */
+  CategoryDishes: { slug: string; name?: string; unfiltered?: boolean };
   CuisineDishes: { cuisine: string };
   RandomDish:
     | { category?: string; categoryName?: string; vegetarian?: boolean; maxTime?: number; cuisines?: string[] }

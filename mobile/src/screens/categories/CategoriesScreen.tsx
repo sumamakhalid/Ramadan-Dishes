@@ -7,7 +7,10 @@ import { useCatalogue, useMealDishes } from '@/hooks/api';
 import type { AppTabScreenProps } from '@/navigation/types';
 import { useInterestsStore } from '@/store/interestsStore';
 import { makeStyles, spacing, useColors } from '@/theme';
-import { fromCuisines, pickedCuisines } from '@/utils/dishFilters';
+import { filterDishes, fromCuisines, pickedCuisines } from '@/utils/dishFilters';
+
+/** Cards below Sehri and Iftar, each opening its own list. */
+const KINDS = ['sweet-dish', 'drinks'] as const;
 
 export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>) {
   const styles = useStyles();
@@ -22,10 +25,28 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
   const mine = fromCuisines(all, cuisines);
   const others = all.filter(dish => !mine.includes(dish));
   const failed = [sehri, iftar].find(query => !query.data && query.isError);
-  const meals = [
-    { meal: 'sehri', dishes: sehri.data ?? [] },
-    { meal: 'iftar', dishes: iftar.data ?? [] },
-  ] as const;
+  const cards = [
+    ...(
+      [
+        { slug: 'sehri', dishes: sehri.data ?? [] },
+        { slug: 'iftar', dishes: iftar.data ?? [] },
+      ] as const
+    ).map(({ slug, dishes }) => ({
+      slug: slug as string,
+      name: t(`ramadan.${slug}`),
+      dishes,
+      open: () => navigation.navigate('MealDishes', { meal: slug }),
+    })),
+    ...KINDS.map(slug => {
+      const name = t(`categories.${slug}`);
+      return {
+        slug,
+        name,
+        dishes: filterDishes(all, {}, slug),
+        open: () => navigation.navigate('CategoryDishes', { slug, name, unfiltered: true }),
+      };
+    }).filter(({ dishes }) => dishes.length),
+  ];
   const refetch = () => {
     sehri.refetch();
     iftar.refetch();
@@ -57,7 +78,7 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
     return (
       <View style={styles.root}>
         {header}
-        <LoadingSkeleton variant="categoryCard" count={2} style={styles.list} />
+        <LoadingSkeleton variant="categoryCard" count={4} style={styles.list} />
       </View>
     );
   }
@@ -65,8 +86,8 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
   return (
     <FlatList
       style={styles.root}
-      data={meals}
-      keyExtractor={item => item.meal}
+      data={cards}
+      keyExtractor={item => item.slug}
       ListHeaderComponent={header}
       ListFooterComponent={
         mine.length ? (
@@ -85,7 +106,7 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
       contentContainerStyle={styles.content}
       refreshControl={
         <RefreshControl
-          refreshing={sehri.isRefetching || iftar.isRefetching}
+          refreshing={sehri.isRefetching || iftar.isRefetching || catalogue.isRefetching}
           onRefresh={refetch}
           tintColor={colors.primary}
           colors={[colors.primary]}
@@ -95,12 +116,12 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
         <View style={styles.item}>
           <CategoryCard
             category={{
-              slug: item.meal,
-              name: t(`ramadan.${item.meal}`),
+              slug: item.slug,
+              name: item.name,
               image_url: item.dishes[0]?.image_url ?? null,
               dish_count: item.dishes.length,
             }}
-            onPress={() => navigation.navigate('MealDishes', { meal: item.meal })}
+            onPress={item.open}
           />
         </View>
       )}

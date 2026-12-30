@@ -14,6 +14,7 @@ const blockFor = (slug: string, c: Colors): ColorBlock =>
     snacks: { bg: c.peach, fg: c.onPeach },
     sehri: { bg: c.lilac, fg: c.onLilac },
     iftar: { bg: c.sun, fg: c.onSun },
+    drinks: { bg: c.lime, fg: c.onLime },
     'sweet-dish': { bg: c.pink, fg: c.onPink },
   }[slug] ?? { bg: c.lilac, fg: c.onLilac });
 

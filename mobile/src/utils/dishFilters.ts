@@ -9,10 +9,11 @@ export function fromCuisines<T extends { cuisine?: string | null }>(dishes: T[],
   return cuisines.length ? dishes.filter(dish => !dish.cuisine || cuisines.includes(dish.cuisine)) : dishes;
 }
 
+/** `category` is a category's slug, or a kind of food such as "drinks". */
 export function filterDishes<T extends CatalogueDish>(dishes: T[], filters: DishFilters, category?: string): T[] {
   return fromCuisines(dishes, filters.cuisines).filter(
     dish =>
-      (!category || dish.categories.includes(category)) &&
+      (!category || dish.categories.includes(category) || dish.foods.includes(category)) &&
       (!filters.vegetarian || dish.is_vegetarian) &&
       (!filters.maxTime || dish.total_time <= filters.maxTime),
   );

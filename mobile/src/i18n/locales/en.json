@@ -146,6 +146,7 @@
     "lunch": "Lunch",
     "dinner": "Dinner",
     "sweet-dish": "Sweet Dish",
+    "drinks": "Drinks",
     "snacks": "Snacks"
   },
   "tabs": {
@@ -240,7 +241,7 @@
   },
   "categoriesScreen": {
     "title": "Explore",
-    "subtitle": "Browse dishes for sehri and iftar, or by country",
+    "subtitle": "Browse sehri, iftar, sweet dishes and drinks, or by country",
     "myCountries": "Your countries",
     "moreCountries": "More countries"
   },
