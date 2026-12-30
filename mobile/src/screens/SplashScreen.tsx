@@ -15,6 +15,9 @@ import { lightColors, spacing } from '@/theme';
 const MIN_VISIBLE_MS = 1200;
 /** The size of the symbol in bootsplash_logo.png. */
 const LOGO_SIZE = 160;
+const NAME_WIDTH = 250;
+/** Space the name takes below the symbol: the gap and its own height (see LogoName). */
+const NAME_SPACE = spacing.xl + (NAME_WIDTH * 184) / 664;
 
 export function SplashScreen() {
   const name = useRef(new Animated.Value(0)).current;
@@ -35,13 +38,18 @@ export function SplashScreen() {
   return (
     <View style={styles.container} testID="splash-screen">
       <StatusBar barStyle="light-content" />
-      <Logo size={LOGO_SIZE} />
+      {/* Starts with the symbol where the native splash drew it, then moves up so symbol and name are centred together. */}
       <Animated.View
         style={[
-          styles.name,
-          { opacity: name, transform: [{ translateY: name.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] },
+          styles.logo,
+          {
+            transform: [{ translateY: name.interpolate({ inputRange: [0, 1], outputRange: [0, -NAME_SPACE / 2] }) }],
+          },
         ]}>
-        <LogoName width={250} />
+        <Logo size={LOGO_SIZE} />
+        <Animated.View style={[styles.name, { opacity: name }]}>
+          <LogoName width={NAME_WIDTH} />
+        </Animated.View>
       </Animated.View>
 
       <ActivityIndicator color={lightColors.brand} style={styles.spinner} />
@@ -51,7 +59,8 @@ export function SplashScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: lightColors.brandNight, alignItems: 'center', justifyContent: 'center' },
-  // Outside the layout, so the symbol stays exactly where the native splash drew it.
-  name: { position: 'absolute', top: '50%', marginTop: LOGO_SIZE / 2 + spacing.xl },
+  logo: { alignSelf: 'stretch', alignItems: 'center' },
+  // Outside the layout, so only the symbol is centred at first.
+  name: { position: 'absolute', top: LOGO_SIZE + spacing.xl, left: 0, right: 0, alignItems: 'center' },
   spinner: { position: 'absolute', bottom: 80 },
 });
