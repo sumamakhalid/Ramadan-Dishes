@@ -1,6 +1,6 @@
 /**
  * Generates the Android app icons from:
- *   src/assets/images/app-icon.svg             (full icon, black background)
+ *   src/assets/images/app-icon.svg             (full icon, navy background)
  *   src/assets/images/app-icon-foreground.svg  (Android adaptive foreground, transparent)
  *   src/assets/images/app-icon-monochrome.svg  (Android 13+ themed icon, transparent)
  * Replace those files with the final artwork (SVG or 1024px PNG) and run:
@@ -16,7 +16,7 @@ const full = path.join(root, 'src/assets/images/app-icon.svg');
 const foreground = path.join(root, 'src/assets/images/app-icon-foreground.svg');
 const monochrome = path.join(root, 'src/assets/images/app-icon-monochrome.svg');
 const res = path.join(root, 'android/app/src/main/res');
-const BACKGROUND = '#000000';
+const BACKGROUND = '#071430';
 
 const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 

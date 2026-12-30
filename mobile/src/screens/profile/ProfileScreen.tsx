@@ -104,7 +104,7 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
   return (
     <ScrollView style={styles.root} contentContainerStyle={{ paddingBottom: spacing.xxxl }} testID="profile-screen">
       <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
-        <StatusBarIcons on={colors.onSun} />
+        <StatusBarIcons on={colors.onNight} />
         <View style={styles.headerPlate} />
         <View style={styles.avatar}>
           <Avatar uri={loggedIn ? user?.avatar_url : null} name={loggedIn ? user?.name : null} size={88} />
@@ -119,7 +119,7 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
             </AppText>
             {user && !user.has_password ? (
               <View style={styles.badge}>
-                <AppText variant="caption" weight="bold" color="onSun">
+                <AppText variant="caption" weight="bold" color="onNight">
                   G · {t('profile.googleBadge')}
                 </AppText>
               </View>
@@ -313,7 +313,7 @@ const useStyles = makeStyles(colors => ({
   root: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   header: {
-    backgroundColor: colors.sun,
+    backgroundColor: colors.night,
     borderBottomLeftRadius: radius.xl,
     borderBottomRightRadius: radius.xl,
     paddingHorizontal: spacing.xxl,
@@ -328,15 +328,15 @@ const useStyles = makeStyles(colors => ({
     width: 210,
     height: 210,
     borderRadius: 105,
-    backgroundColor: '#F7B32B',
+    backgroundColor: colors.nightSoft,
   },
   avatar: { alignSelf: 'flex-start' },
-  name: { marginTop: spacing.lg, color: colors.onSun },
-  email: { marginTop: spacing.xs, color: colors.onSun },
+  name: { marginTop: spacing.lg, color: colors.onNight },
+  email: { marginTop: spacing.xs, color: colors.onNight },
   badge: {
     alignSelf: 'flex-start',
     marginTop: spacing.md,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(242,211,148,0.18)',
     borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
     paddingVertical: 3,

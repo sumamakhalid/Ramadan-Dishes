@@ -1,7 +1,7 @@
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Seen for a moment between screens; without it Android shows plain grey in dark mode. -->
-        <item name="android:windowBackground">@color/bootsplash_background</item>
+        <item name="android:windowBackground">@color/window_background</item>
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
     </style>
 

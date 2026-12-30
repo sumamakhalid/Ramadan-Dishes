@@ -27,7 +27,7 @@ export { StatusBarIcons } from './StatusBarIcons';
 export { CuisineGrid } from './CuisineGrid';
 export { AuthLayout } from './AuthLayout';
 export { FormInput } from './FormInput';
-export { Logo } from './Logo';
+export { Logo, LogoName } from './Logo';
 export { TextLink } from './TextLink';
 export { BottomSheet } from './BottomSheet';
 export { LoginPromptSheet } from './LoginPromptSheet';

@@ -35,13 +35,13 @@ class DishesPerCategoryChart extends ChartWidget
                 [
                     'label' => 'Published',
                     'data' => $categories->pluck('published_count')->all(),
-                    'backgroundColor' => '#E8772E',
+                    'backgroundColor' => '#DCAF5B',
                     'borderRadius' => 6,
                 ],
                 [
                     'label' => 'Draft',
                     'data' => $categories->pluck('draft_count')->all(),
-                    'backgroundColor' => '#F5C9A6',
+                    'backgroundColor' => '#24407F',
                     'borderRadius' => 6,
                 ],
             ],

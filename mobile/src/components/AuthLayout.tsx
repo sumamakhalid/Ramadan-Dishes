@@ -34,15 +34,15 @@ export function AuthLayout({
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const keyboardOffset = useKeyboardOffset(!topInset);
-  const onSun = illustration ? { color: colors.onSun } : undefined;
+  const onNight = illustration ? { color: colors.onNight } : undefined;
 
   const heading = (
     <>
-      <AppText variant={illustration ? 'display' : 'h1'} style={onSun} accessibilityRole="header">
+      <AppText variant={illustration ? 'display' : 'h1'} style={onNight} accessibilityRole="header">
         {title}
       </AppText>
       {subtitle ? (
-        <AppText variant="body" color="textSecondary" style={[styles.subtitle, onSun]}>
+        <AppText variant="body" color="textSecondary" style={[styles.subtitle, onNight]}>
           {subtitle}
         </AppText>
       ) : null}
@@ -51,7 +51,7 @@ export function AuthLayout({
 
   return (
     <SafeAreaView style={styles.root} edges={['bottom']} testID={testID}>
-      {illustration ? <StatusBarIcons on={colors.onSun} /> : null}
+      {illustration ? <StatusBarIcons on={colors.onNight} /> : null}
       <KeyboardAvoidingView style={styles.root} behavior="padding" keyboardVerticalOffset={keyboardOffset}>
         <ScrollView
           contentContainerStyle={styles.content}
@@ -65,7 +65,7 @@ export function AuthLayout({
                 <View style={[styles.dot, styles.dotOne]} />
                 <View style={[styles.dot, styles.dotTwo]} />
                 <View style={styles.logo}>
-                  <Logo size={76} />
+                  <Logo size={112} />
                 </View>
                 {heading}
               </View>
@@ -89,27 +89,18 @@ const useStyles = makeStyles(colors => ({
   flex: { flexGrow: 1 },
   content: { flexGrow: 1, paddingBottom: spacing.xl },
   block: {
-    backgroundColor: colors.sun,
+    backgroundColor: colors.night,
     borderBottomLeftRadius: radius.xl,
     borderBottomRightRadius: radius.xl,
     paddingHorizontal: spacing.xxl,
     paddingBottom: spacing.xxl,
     overflow: 'hidden',
   },
-  // Two plates of colour in the corner.
+  // Two circles in the corner, a little lighter than the block.
   dot: { position: 'absolute', borderRadius: 999 },
-  dotOne: { width: 190, height: 190, right: -60, top: -40, backgroundColor: '#F7B32B' },
-  dotTwo: { width: 84, height: 84, right: 104, top: 72, backgroundColor: colors.pink },
-  logo: {
-    alignSelf: 'flex-start',
-    width: 104,
-    height: 104,
-    borderRadius: 52,
-    backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xl,
-  },
+  dotOne: { width: 190, height: 190, right: -60, top: -40, backgroundColor: colors.nightSoft },
+  dotTwo: { width: 84, height: 84, right: 104, top: 72, backgroundColor: colors.nightSoft },
+  logo: { alignSelf: 'flex-start', marginBottom: spacing.xl },
   body: { paddingHorizontal: spacing.xxl, paddingTop: spacing.md },
   subtitle: { marginTop: spacing.sm },
   form: { marginTop: spacing.lg, gap: spacing.lg },

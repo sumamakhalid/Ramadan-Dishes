@@ -31,8 +31,8 @@ const makePalette = (colors: Colors): Record<Variant, { bg: string; fg: string; 
   accent: { bg: colors.primary, fg: colors.onPrimary, pressed: colors.primaryDark },
   outline: { bg: colors.surfaceMuted, fg: colors.text, pressed: colors.border },
   ghost: { bg: 'transparent', fg: colors.text, pressed: colors.surfaceMuted },
-  light: { bg: colors.white, fg: colors.black, pressed: '#E9E6EE' },
-  dark: { bg: colors.black, fg: colors.white, pressed: '#3A3442' },
+  light: { bg: colors.white, fg: colors.black, pressed: '#E4E8F2' },
+  dark: { bg: colors.brandNight, fg: colors.onNight, pressed: '#1C2F5E' },
 });
 
 const heights: Record<Size, number> = { sm: 44, md: 54, lg: 60 };

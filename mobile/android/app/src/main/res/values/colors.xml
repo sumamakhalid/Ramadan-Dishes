@@ -1,3 +1,6 @@
 <resources>
-    <color name="bootsplash_background">#ffffff</color>
+    <!-- Launch screen: the logo's navy, in light and dark mode. -->
+    <color name="bootsplash_background">#071430</color>
+    <!-- Behind the app's screens; matches lightColors.background. -->
+    <color name="window_background">#ffffff</color>
 </resources>

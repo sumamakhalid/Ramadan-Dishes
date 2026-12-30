@@ -30,7 +30,7 @@ interface DishCardProps {
 export function SpiceIndicator({ level, size = 14, color }: { level: number; size?: number; color?: string }) {
   const colors = useColors();
   const { t } = useTranslation();
-  const tint = color ?? colors.primary;
+  const tint = color ?? colors.error;
   if (level <= 0) {
     return null;
   }

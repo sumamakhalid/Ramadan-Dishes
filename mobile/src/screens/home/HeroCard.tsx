@@ -50,7 +50,7 @@ export function HeroCard({ dish, note, onPress }: { dish: DishListItem; note: st
         </AppText>
       </View>
       <Row style={styles.pill}>
-        <AppText variant="label" weight="bold" style={{ color: colors.black }}>
+        <AppText variant="label" weight="bold" style={{ color: colors.onSun }}>
           {t('home.cookIt')}
         </AppText>
       </Row>
@@ -58,7 +58,7 @@ export function HeroCard({ dish, note, onPress }: { dish: DishListItem; note: st
   );
 }
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles(colors => ({
   card: {
     minHeight: 268,
     borderRadius: radius.xl,
@@ -72,7 +72,7 @@ const useStyles = makeStyles(() => ({
   text: { alignSelf: 'flex-start', width: `${TEXT_SHARE * 100}%`, gap: spacing.sm },
   pill: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.sun,
     borderRadius: radius.pill,
     minHeight: 44,
     paddingHorizontal: spacing.xl,

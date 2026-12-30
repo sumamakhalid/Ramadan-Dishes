@@ -5,12 +5,12 @@ export interface Cuisine extends ColorBlock {
 }
 
 /**
- * Every country in the app has its own colour, used wherever its dishes appear.
+ * Every country in the app has its own colour (Pakistan has the logo's navy and gold), used wherever its dishes appear.
  * Text on each one has a contrast of at least 4.5:1.
  * The Middle East is many countries, so it gets a globe instead of one flag.
  */
 export const CUISINES: Record<string, Cuisine> = {
-  pakistani: { flag: '🇵🇰', bg: '#2E7A22', fg: '#FFFFFF' },
+  pakistani: { flag: '🇵🇰', bg: '#17306B', fg: '#F6E3BB' },
   italian: { flag: '🇮🇹', bg: '#C8322B', fg: '#FFFFFF' },
   chinese: { flag: '🇨🇳', bg: '#8C1C54', fg: '#FFFFFF' },
   turkish: { flag: '🇹🇷', bg: '#0A6F96', fg: '#FFFFFF' },
@@ -22,6 +22,6 @@ export const CUISINES: Record<string, Cuisine> = {
 };
 
 /** For a dish without a country, or one this version doesn't know. */
-const OTHER: ColorBlock = { bg: '#4A3B5C', fg: '#FFFFFF' };
+const OTHER: ColorBlock = { bg: '#3A4668', fg: '#FFFFFF' };
 
 export const cuisineColors = (cuisine?: string | null): ColorBlock => (cuisine && CUISINES[cuisine]) || OTHER;

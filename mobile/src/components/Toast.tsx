@@ -10,7 +10,7 @@ import { Row } from './Row';
 
 const makeToastStyle = (colors: Colors): Record<ToastType, { bg: string; fg: string; icon: LucideIcon }> => ({
   success: { bg: colors.lime, fg: colors.onLime, icon: CircleCheck },
-  error: { bg: colors.primary, fg: colors.onPrimary, icon: CircleAlert },
+  error: { bg: colors.error, fg: colors.onError, icon: CircleAlert },
   info: { bg: colors.ink, fg: colors.onInk, icon: Info },
 });
 

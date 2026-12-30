@@ -31,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Ramadan Dishes Admin')
             ->favicon(fn () => asset('favicon.png'))
             ->colors([
-                'primary' => Color::hex('#E8772E'),
+                'primary' => Color::hex('#B98526'),
                 'success' => Color::hex('#1F6F4A'),
             ])
             ->navigationGroups(['Content', 'Users', 'App'])
