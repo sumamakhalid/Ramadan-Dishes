@@ -12,7 +12,7 @@ import { getLanguage } from '@/store/languageStore';
 import { useGuestHistoryStore } from '@/store/guestHistoryStore';
 import type { DishDetail, Meal, Paginated, RandomDishFilters } from '@/types/api';
 import { filterDishes, fromCuisines, pickedCuisines, pickRandom } from '@/utils/dishFilters';
-import { iftarFood } from '@/utils/ramadan';
+import { mealFood } from '@/utils/ramadan';
 
 /** next page param for Laravel-style pagination meta */
 const nextPage = <T>(last: Paginated<T>) =>
@@ -70,7 +70,7 @@ export function useMealDishes(meal: Meal) {
   return useQuery({
     queryKey: queryKeys.mealDishes(meal),
     queryFn: () => contentApi.getMealDishes(meal),
-    select: meal === 'iftar' ? iftarFood : undefined,
+    select: mealFood,
   });
 }
 

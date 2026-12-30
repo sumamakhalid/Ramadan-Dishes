@@ -17,8 +17,8 @@ export function dishOfTheDay<T>(dishes: T[], now = new Date()): T | undefined {
   return dishes[day % dishes.length];
 }
 
-/** Sweet dishes and drinks have their own cards in Explore, so iftar leaves them out: lists, counts and suggestions. */
-export const iftarFood = (dishes: DishListItem[]) =>
+/** Sweet dishes and drinks have their own cards in Explore, so sehri and iftar leave them out: lists, counts and suggestions. */
+export const mealFood = (dishes: DishListItem[]) =>
   dishes.filter(dish => dish.iftar_type !== 'sweet' && dish.iftar_type !== 'drink');
 
 export const ofIftarType = (dishes: DishListItem[], type?: IftarType) =>
