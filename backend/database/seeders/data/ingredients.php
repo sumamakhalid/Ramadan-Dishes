@@ -204,4 +204,9 @@ return [
     ['tikka-masala', 'Tikka Masala Powder', 'spices', '🟠', false, false],
     ['star-anise', 'Star Anise (Badiyan)', 'spices', '🟤', false, false],
     ['nutmeg', 'Nutmeg (Jaifal)', 'spices', '🟤', false, false],
+    ['jaggery', 'Jaggery (Gur)', 'basics', '🟤', false, false],
+    ['condensed-milk', 'Condensed Milk', 'grains_dairy', '🥛', false, false],
+    ['tea', 'Black Tea', 'other', '🍵', false, false],
+    ['green-tea', 'Kashmiri or Green Tea', 'other', '🍵', false, false],
+    ['pancake-mix', 'Pancake Mix', 'other', '🥞', false, false],
 ];

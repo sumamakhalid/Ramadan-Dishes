@@ -32,6 +32,20 @@
         <li>Oatmeal with Milk: <a href="https://commons.wikimedia.org/wiki/File:Banana_oatmeal_2.jpg">photo</a> by Shisma, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
         <li>Sooji ka Halwa: <a href="https://commons.wikimedia.org/wiki/File:Suji_Halwa.JPG">photo</a> by Dharitis, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Beef Nihari: <a href="https://commons.wikimedia.org/wiki/File:Beef_Nihari.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Gulab Jamun: <a href="https://commons.wikimedia.org/wiki/File:Bowl_of_Gulab_Jamuns.jpg">photo</a> by Upendra Kanda, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Gajar ka Halwa: <a href="https://commons.wikimedia.org/wiki/File:Delicious_Gajar_Ka_Halwa.jpg">photo</a> by Sharvarism, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Meethi Seviyan: <a href="https://commons.wikimedia.org/wiki/File:Jorda_Semai.jpg">photo</a> by MD Abu Siyam, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Zarda: <a href="https://commons.wikimedia.org/wiki/File:Zarda_Chawal.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a></li>
+        <li>Gur Wale Chawal: <a href="https://commons.wikimedia.org/wiki/File:Gur_Walay_Chawal.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Shrikhand: <a href="https://commons.wikimedia.org/wiki/File:Shrikhand.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Sweet Lassi: <a href="https://commons.wikimedia.org/wiki/File:Lassi(sweet).JPG">photo</a> by Hartej.hundal, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Doodh Patti Chai: <a href="https://commons.wikimedia.org/wiki/File:A_cup_of_chai.JPG">photo</a> by Pratheepps, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a></li>
+        <li>Masala Chai: <a href="https://wordpress.org/photos/photo/2566aeb20b/">photo</a> by ritika000, WordPress Photo Directory, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Kashmiri Chai: <a href="https://commons.wikimedia.org/wiki/File:Kashmiri_Chai.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Aloo Anday: <a href="https://commons.wikimedia.org/wiki/File:Bread-Banana-Egg-Potato_scramble.jpg">photo</a> by Balaji Kasirajan, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Roti: <a href="https://commons.wikimedia.org/wiki/File:Chapati-1.jpg">photo</a> by safaritravelplus, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Keema Naan: <a href="https://commons.wikimedia.org/wiki/File:Stuffed_Tandoori_Naan.jpg">photo</a> by Lillottama, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Dum ka Keema: <a href="https://commons.wikimedia.org/wiki/File:Keema_Curry_and_Naan_in_Aichi_Halal_Bazaar.jpg">photo</a> by Kyu3a, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
