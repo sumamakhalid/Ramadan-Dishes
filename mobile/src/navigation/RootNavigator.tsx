@@ -8,6 +8,7 @@ import { ForgotPasswordScreen } from '@/screens/auth/ForgotPasswordScreen';
 import { LoginScreen } from '@/screens/auth/LoginScreen';
 import { ResetPasswordScreen } from '@/screens/auth/ResetPasswordScreen';
 import { SignUpScreen } from '@/screens/auth/SignUpScreen';
+import { MealDishesScreen } from '@/screens/categories/MealDishesScreen';
 import { CategoryDishesScreen } from '@/screens/categories/CategoryDishesScreen';
 import { CuisineDishesScreen } from '@/screens/categories/CuisineDishesScreen';
 import { IngredientFinderScreen } from '@/screens/ingredients/IngredientFinderScreen';
@@ -76,6 +77,11 @@ export function RootNavigator() {
       ) : (
         <Stack.Group>
           <Stack.Screen name="MainTabs" component={AppTabs} options={{ headerShown: false }} />
+          <Stack.Screen
+            name="MealDishes"
+            component={MealDishesScreen}
+            options={({ route }) => ({ title: t(`ramadan.all.${route.params.meal}`) })}
+          />
           <Stack.Screen
             name="CategoryDishes"
             component={CategoryDishesScreen}

@@ -238,7 +238,7 @@
   },
   "categoriesScreen": {
     "title": "Explore",
-    "subtitle": "Browse dishes by meal or by country",
+    "subtitle": "Browse dishes for sehri and iftar, or by country",
     "myCountries": "Your countries",
     "moreCountries": "More countries"
   },
@@ -502,12 +502,15 @@
     },
     "types": {
       "snack": "Snacks",
-      "main": "Main dish",
       "drink": "Drinks",
       "sweet": "Sweets"
     },
     "empty": "No dishes here yet",
-    "emptyType": "No dishes of this kind yet"
+    "emptyType": "No dishes of this kind yet",
+    "none": {
+      "sehri": "No sehri dishes yet. Try Iftar.",
+      "iftar": "No iftar dishes yet. Try Sehri."
+    }
   },
   "suggest": {
     "title": "Suggest a dish",

@@ -1,6 +1,8 @@
 import type { DishListItem, IftarType, Meal } from '@/types/api';
 
-export const IFTAR_TYPES: IftarType[] = ['snack', 'main', 'drink', 'sweet'];
+/** The filters above the iftar list. Main dishes have none; they are under All. */
+export const IFTAR_TYPES = ['snack', 'drink', 'sweet'] as const satisfies readonly IftarType[];
+export type IftarFilter = (typeof IFTAR_TYPES)[number];
 
 const SEHRI_UNTIL_HOUR = 6;
 const DAY_MS = 24 * 60 * 60 * 1000;

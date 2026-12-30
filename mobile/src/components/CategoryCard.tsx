@@ -1,7 +1,6 @@
 import React from 'react';
 import { Pressable, StyleProp, View, ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import type { Category } from '@/types/api';
 import { ColorBlock, Colors, makeStyles, radius, spacing, useColors } from '@/theme';
 import { AppText } from './AppText';
 import { Plate } from './Plate';
@@ -13,11 +12,14 @@ const blockFor = (slug: string, c: Colors): ColorBlock =>
     lunch: { bg: c.lime, fg: c.onLime },
     dinner: { bg: c.sky, fg: c.onSky },
     snacks: { bg: c.peach, fg: c.onPeach },
+    sehri: { bg: c.lilac, fg: c.onLilac },
+    iftar: { bg: c.sun, fg: c.onSun },
     'sweet-dish': { bg: c.pink, fg: c.onPink },
   }[slug] ?? { bg: c.lilac, fg: c.onLilac });
 
 interface CategoryCardProps {
-  category: Category;
+  /** A category, or a Ramadan meal. */
+  category: { slug: string; name: string; image_url: string | null; thumbnail_url?: string | null; dish_count: number };
   onPress?: () => void;
   /** 'wide' = full-width card; 'tile' = small one for a sideways row. */
   variant?: 'wide' | 'tile';

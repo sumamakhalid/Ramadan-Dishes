@@ -2,7 +2,8 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps, NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import type { IftarType, Meal } from '@/types/api';
+import type { Meal } from '@/types/api';
+import type { IftarFilter } from '@/utils/ramadan';
 
 export type AppTabParamList = {
   Home: undefined;
@@ -25,13 +26,14 @@ export type RootStackParamList = {
 
   // App
   MainTabs: NavigatorScreenParams<AppTabParamList> | undefined;
+  MealDishes: { meal: Meal };
   CategoryDishes: { slug: string; name?: string };
   CuisineDishes: { cuisine: string };
   RandomDish:
     | { category?: string; categoryName?: string; vegetarian?: boolean; maxTime?: number; cuisines?: string[] }
     | undefined;
   /** One suggestion at a time, from the tab and filter chosen on Home. */
-  SuggestDish: { meal: Meal; iftarType?: IftarType };
+  SuggestDish: { meal: Meal; iftarType?: IftarFilter };
   /** ownedIngredientIds highlights what the user has when coming from the ingredient finder. */
   RecipeDetail: { slug: string; name?: string; ownedIngredientIds?: number[] };
   CookingMode: { slug: string };

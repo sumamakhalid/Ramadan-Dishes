@@ -20,10 +20,11 @@ import {
 } from '@/components';
 import { useMealDishes } from '@/hooks/api';
 import type { AppTabScreenProps } from '@/navigation/types';
+import { toast } from '@/store/toastStore';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
-import type { DishListItem, IftarType, Meal } from '@/types/api';
+import type { DishListItem, Meal } from '@/types/api';
 import { LIST_PERFORMANCE } from '@/utils/listPerformance';
-import { dishOfTheDay, IFTAR_TYPES, mealForTime, ofIftarType } from '@/utils/ramadan';
+import { dishOfTheDay, IftarFilter, IFTAR_TYPES, mealForTime, ofIftarType } from '@/utils/ramadan';
 import { HeroCard } from './HeroCard';
 
 const MEALS = [
@@ -37,7 +38,7 @@ export function RamadanHome({ navigation }: AppTabScreenProps<'Home'>) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { meal, setMeal, today } = useMealNow();
-  const [iftarType, setIftarType] = useState<IftarType>();
+  const [iftarType, setIftarType] = useState<IftarFilter>();
   const type = meal === 'iftar' ? iftarType : undefined;
 
   const query = useMealDishes(meal);
@@ -50,6 +51,15 @@ export function RamadanHome({ navigation }: AppTabScreenProps<'Home'>) {
   );
 
   const openDish = (dish: DishListItem) => navigation.navigate('RecipeDetail', { slug: dish.slug, name: dish.name });
+
+  const suggest = () => {
+    if (!all.length) {
+      toast.info(t(`ramadan.none.${meal}`));
+      return;
+    }
+    // A filter without dishes would leave nothing to suggest, so then it picks from all of them.
+    navigation.navigate('SuggestDish', { meal, iftarType: ofIftarType(all, type).length ? type : undefined });
+  };
 
   const header = (
     <>
@@ -88,10 +98,10 @@ export function RamadanHome({ navigation }: AppTabScreenProps<'Home'>) {
       </Row>
 
       <Pressable
-        onPress={() => navigation.navigate('SuggestDish', { meal, iftarType: type })}
-        disabled={!all.length}
+        onPress={suggest}
+        disabled={!query.data}
         accessibilityRole="button"
-        accessibilityState={{ disabled: !all.length }}
+        accessibilityState={{ disabled: !query.data }}
         style={({ pressed }) => [styles.suggest, !all.length && styles.disabled, pressed && styles.pressed]}
         testID="home-suggest">
         <Row gap={spacing.md} justify="center">

@@ -2,34 +2,35 @@ import React from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import {
-  AppText,
-  CategoryCard,
-  CuisineGrid,
-  EmptyState,
-  ErrorState,
-  LoadingSkeleton,
-  SectionHeader,
-} from '@/components';
-import { useCatalogue, useCategories } from '@/hooks/api';
+import { AppText, CategoryCard, CuisineGrid, ErrorState, LoadingSkeleton, SectionHeader } from '@/components';
+import { useCatalogue, useMealDishes } from '@/hooks/api';
 import type { AppTabScreenProps } from '@/navigation/types';
 import { useInterestsStore } from '@/store/interestsStore';
 import { makeStyles, spacing, useColors } from '@/theme';
 import { fromCuisines, pickedCuisines } from '@/utils/dishFilters';
-import { countMeals } from '@/utils/interests';
 
 export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { data, isLoading, isError, error, refetch, isRefetching } = useCategories();
+  const sehri = useMealDishes('sehri');
+  const iftar = useMealDishes('iftar');
   const catalogue = useCatalogue();
   const cuisines = pickedCuisines(useInterestsStore(s => s.interests));
   const all = catalogue.data ?? [];
   const mine = fromCuisines(all, cuisines);
   const others = all.filter(dish => !mine.includes(dish));
-  const meals = data && cuisines.length && catalogue.data ? countMeals(data, mine) : data;
+  const failed = [sehri, iftar].find(query => !query.data && query.isError);
+  const meals = [
+    { meal: 'sehri', dishes: sehri.data ?? [] },
+    { meal: 'iftar', dishes: iftar.data ?? [] },
+  ] as const;
+  const refetch = () => {
+    sehri.refetch();
+    iftar.refetch();
+    catalogue.refetch();
+  };
   const openCuisine = (cuisine: string) => navigation.navigate('CuisineDishes', { cuisine });
 
   const header = (
@@ -43,20 +44,20 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
     </View>
   );
 
-  if (isLoading) {
+  if (failed) {
     return (
       <View style={styles.root}>
         {header}
-        <LoadingSkeleton variant="categoryCard" count={5} style={styles.list} />
+        <ErrorState error={failed.error} onRetry={refetch} />
       </View>
     );
   }
 
-  if (isError && !data) {
+  if (!sehri.data || !iftar.data) {
     return (
       <View style={styles.root}>
         {header}
-        <ErrorState error={error} onRetry={() => refetch()} />
+        <LoadingSkeleton variant="categoryCard" count={2} style={styles.list} />
       </View>
     );
   }
@@ -65,7 +66,7 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
     <FlatList
       style={styles.root}
       data={meals}
-      keyExtractor={item => String(item.id)}
+      keyExtractor={item => item.meal}
       ListHeaderComponent={header}
       ListFooterComponent={
         mine.length ? (
@@ -81,15 +82,11 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
           </View>
         ) : undefined
       }
-      ListEmptyComponent={<EmptyState title={t('empty.generic')} />}
       contentContainerStyle={styles.content}
       refreshControl={
         <RefreshControl
-          refreshing={isRefetching}
-          onRefresh={() => {
-            refetch();
-            catalogue.refetch();
-          }}
+          refreshing={sehri.isRefetching || iftar.isRefetching}
+          onRefresh={refetch}
           tintColor={colors.primary}
           colors={[colors.primary]}
         />
@@ -97,8 +94,13 @@ export function CategoriesScreen({ navigation }: AppTabScreenProps<'Categories'>
       renderItem={({ item }) => (
         <View style={styles.item}>
           <CategoryCard
-            category={item}
-            onPress={() => navigation.navigate('CategoryDishes', { slug: item.slug, name: item.name })}
+            category={{
+              slug: item.meal,
+              name: t(`ramadan.${item.meal}`),
+              image_url: item.dishes[0]?.image_url ?? null,
+              dish_count: item.dishes.length,
+            }}
+            onPress={() => navigation.navigate('MealDishes', { meal: item.meal })}
           />
         </View>
       )}
