@@ -118,6 +118,8 @@
     "minutes": "{{count}} min",
     "minutes_one": "{{count}} min",
     "minutes_other": "{{count}} min",
+    "hours": "{{hours}} h",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
     "servings": "{{count}} servings",
     "servings_one": "{{count}} serving",
     "servings_other": "{{count}} servings",

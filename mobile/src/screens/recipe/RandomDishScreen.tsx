@@ -28,6 +28,7 @@ import { myCuisines } from '@/store/interestsStore';
 import { makeStyles, radius, spacing } from '@/theme';
 import type { DishFilters } from '@/types/api';
 import { cuisineColors, CUISINES } from '@/utils/cuisines';
+import { minutesLabel } from '@/utils/time';
 
 export function RandomDishScreen({ navigation, route }: RootStackScreenProps<'RandomDish'>) {
   const styles = useStyles();
@@ -138,7 +139,7 @@ export function RandomDishScreen({ navigation, route }: RootStackScreenProps<'Ra
                 <Row gap={spacing.xs}>
                   <Icon icon={Clock} size={17} color={fg} strokeWidth={2.4} />
                   <AppText variant="label" style={{ color: fg }}>
-                    {t('common.minutes', { count: dish.total_time })}
+                    {minutesLabel(t, dish.total_time)}
                   </AppText>
                 </Row>
                 <AppText variant="label" style={{ color: fg }}>

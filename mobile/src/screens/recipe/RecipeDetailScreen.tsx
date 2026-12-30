@@ -28,6 +28,7 @@ import { HIT_SLOP, makeStyles, radius, spacing, useColors } from '@/theme';
 import type { DishDetail, DishIngredient } from '@/types/api';
 import { cuisineColors, CUISINES } from '@/utils/cuisines';
 import { scaleQuantity } from '@/utils/quantity';
+import { minutesLabel } from '@/utils/time';
 
 const PLATE = 270;
 /** Height of the row of round buttons at the top. */
@@ -72,7 +73,7 @@ export function RecipeDetailScreen({ navigation, route }: RootStackScreenProps<'
   const share = () => {
     trackEvent('share');
     Share.share({
-      message: t('recipe.shareMessage', { name: dish.name, time: t('common.minutes', { count: dish.total_time }) }),
+      message: t('recipe.shareMessage', { name: dish.name, time: minutesLabel(t, dish.total_time) }),
     });
   };
 
@@ -238,7 +239,7 @@ function RecipeBody({ dish, ownedIngredientIds }: { dish: DishDetail; ownedIngre
     <>
       {/* The three things people check first */}
       <Row gap={spacing.md} align="flex-start">
-        <Fact label={t('recipe.time')} value={t('common.minutes', { count: dish.total_time })} />
+        <Fact wide label={t('recipe.time')} value={minutesLabel(t, dish.total_time)} />
         <Fact label={t('recipe.difficulty')} value={t(`difficulty.${dish.difficulty}`)} />
         <Fact label={t('recipe.spice')} value={t(`spice.${dish.spice_level}`)}>
           <SpiceIndicator level={dish.spice_level} size={18} />
@@ -248,8 +249,8 @@ function RecipeBody({ dish, ownedIngredientIds }: { dish: DishDetail; ownedIngre
       {dish.is_mine ? null : (
         <AppText variant="bodySmall" color="muted" style={styles.times}>
           {t('recipe.prepCook', {
-            prep: t('common.minutes', { count: dish.prep_time }),
-            cook: t('common.minutes', { count: dish.cook_time }),
+            prep: minutesLabel(t, dish.prep_time),
+            cook: minutesLabel(t, dish.cook_time),
           })}
         </AppText>
       )}
@@ -429,10 +430,10 @@ function IngredientRow({
   );
 }
 
-function Fact({ label, value, children }: { label: string; value: string; children?: React.ReactNode }) {
+function Fact({ label, value, wide, children }: { label: string; value: string; wide?: boolean; children?: React.ReactNode }) {
   const styles = useStyles();
   return (
-    <View style={styles.flex}>
+    <View style={wide ? styles.wideFact : styles.flex}>
       <AppText variant="h3" weight="extrabold" numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </AppText>
@@ -501,6 +502,7 @@ function FloatingButton({
 
 const useStyles = makeStyles(colors => ({
   root: { flex: 1, backgroundColor: colors.background },
+  wideFact: { flex: 1.5 },
   flex: { flex: 1 },
   backdrop: { position: 'absolute', top: 0, left: 0, right: 0, height: '50%' },
   content: { flexGrow: 1 },

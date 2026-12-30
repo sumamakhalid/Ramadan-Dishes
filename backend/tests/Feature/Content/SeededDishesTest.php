@@ -31,7 +31,9 @@ class SeededDishesTest extends TestCase
         $dishes->each->update(['is_approved' => true, 'is_published' => true, 'image' => 'dishes/from-admin.jpg']);
         // Seeding again changes neither the approval nor a photo from the admin panel.
         $this->seed(DatabaseSeeder::class);
-        $this->getJson('/api/v1/dishes?meal=iftar')->assertJsonCount($dishes->count(), 'data');
+        foreach (['sehri', 'iftar'] as $meal) {
+            $this->getJson("/api/v1/dishes?meal={$meal}&per_page=50")->assertJsonCount($dishes->where("is_{$meal}", true)->count(), 'data');
+        }
         $this->assertSame(['dishes/from-admin.jpg'], Dish::distinct()->pluck('image')->all());
     }
 }

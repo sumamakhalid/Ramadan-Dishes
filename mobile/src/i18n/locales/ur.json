@@ -118,6 +118,8 @@
     "minutes": "{{count}} منٹ",
     "minutes_one": "{{count}} منٹ",
     "minutes_other": "{{count}} منٹ",
+    "hours": "{{hours}} گھنٹے",
+    "hoursMinutes": "{{hours}} گھنٹے {{minutes}} منٹ",
     "servings": "{{count}} افراد",
     "servings_one": "{{count}} فرد",
     "servings_other": "{{count}} افراد",

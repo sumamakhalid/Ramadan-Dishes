@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { DishListItem } from '@/types/api';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 import { cuisineColors } from '@/utils/cuisines';
+import { minutesLabel } from '@/utils/time';
 import { AppText } from './AppText';
 import { CachedImage } from './CachedImage';
 import { CountryLabel } from './CountryLabel';
@@ -84,7 +85,7 @@ export const DishCard = React.memo(function DishCardView({
         <Row gap={spacing.xs}>
           <Icon icon={Clock} size={14} color={colors.muted} />
           <AppText variant="caption" color="muted">
-            {t('common.minutes', { count: dish.total_time })}
+            {minutesLabel(t, dish.total_time)}
           </AppText>
         </Row>
         <AppText variant="caption" color="muted">

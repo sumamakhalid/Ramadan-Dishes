@@ -192,4 +192,16 @@ return [
     ['dark-chocolate', 'Dark Chocolate', 'other', '🍫', false, false],
     ['lemongrass', 'Lemongrass', 'other', '🌾', false, false],
     ['nori', 'Nori (Seaweed Sheets)', 'other', '🍙', false, false],
+
+    // For the Ramadan recipes
+    ['puff-pastry', 'Puff Pastry', 'grains_dairy', '🥐', false, false],
+    ['oats', 'Oats', 'grains_dairy', '🌾', false, false],
+    ['radish', 'Radish (Mooli)', 'vegetables', '🥕', false, false],
+    ['grapes', 'Grapes', 'other', '🍇', false, false],
+    ['pear', 'Pear', 'other', '🍐', false, false],
+    ['mustard', 'Mustard Paste', 'other', '🫙', false, false],
+    ['rose-water', 'Rose Water', 'spices', '🌹', false, false],
+    ['tikka-masala', 'Tikka Masala Powder', 'spices', '🟠', false, false],
+    ['star-anise', 'Star Anise (Badiyan)', 'spices', '🟤', false, false],
+    ['nutmeg', 'Nutmeg (Jaifal)', 'spices', '🟤', false, false],
 ];

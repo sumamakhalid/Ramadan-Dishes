@@ -10,6 +10,7 @@ import { useSuggestionHistoryStore } from '@/store/suggestionHistoryStore';
 import { makeStyles, radius, spacing } from '@/theme';
 import { cuisineColors } from '@/utils/cuisines';
 import { ofIftarType, pickSuggestion } from '@/utils/ramadan';
+import { minutesLabel } from '@/utils/time';
 
 export function SuggestDishScreen({ navigation, route }: RootStackScreenProps<'SuggestDish'>) {
   const styles = useStyles();
@@ -79,7 +80,7 @@ export function SuggestDishScreen({ navigation, route }: RootStackScreenProps<'S
         <Row gap={spacing.sm} justify="center" style={styles.time}>
           <Icon icon={Clock} size={20} strokeWidth={2.4} />
           <AppText variant="title">
-            {t('suggest.time', { time: t('common.minutes', { count: dish.total_time }) })}
+            {t('suggest.time', { time: minutesLabel(t, dish.total_time) })}
           </AppText>
         </Row>
       </ScrollView>
