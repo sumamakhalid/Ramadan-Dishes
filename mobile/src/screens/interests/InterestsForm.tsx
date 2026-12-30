@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Check } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, Button, Chip, Icon, Row, ScreenContainer } from '@/components';
+import { AppText, Button, Chip, Emoji, Icon, Row, ScreenContainer } from '@/components';
 import { useInterestsStore } from '@/store/interestsStore';
 import { makeStyles, radius, spacing } from '@/theme';
 import { CUISINES } from '@/utils/cuisines';
@@ -13,11 +13,9 @@ interface InterestsFormProps {
   onSaved?: () => void;
   /** First opening: shows the title, and needs a choice in every group to continue. */
   firstTime?: boolean;
-  /** For people who already have an account: shows a link to log in instead. */
-  onLogin?: () => void;
 }
 
-export function InterestsForm({ submitLabel, onSaved, firstTime = false, onLogin }: InterestsFormProps) {
+export function InterestsForm({ submitLabel, onSaved, firstTime = false }: InterestsFormProps) {
   const styles = useStyles();
   const { t } = useTranslation();
   const save = useInterestsStore(s => s.save);
@@ -45,9 +43,6 @@ export function InterestsForm({ submitLabel, onSaved, firstTime = false, onLogin
             </AppText>
           ) : null}
           <Button title={submitLabel} size="lg" disabled={incomplete} onPress={submit} testID="interests-save" />
-          {onLogin ? (
-            <Button title={t('interests.haveAccount')} variant="ghost" onPress={onLogin} testID="interests-login" />
-          ) : null}
         </View>
       }>
       {firstTime ? (
@@ -80,7 +75,7 @@ export function InterestsForm({ submitLabel, onSaved, firstTime = false, onLogin
                   style={({ pressed }) => [styles.country, { backgroundColor: country.bg }, pressed && styles.pressed]}
                   testID={`interest-${option.id}`}>
                   <Row justify="space-between">
-                    <AppText variant="h3">{country.flag}</AppText>
+                    <Emoji style={styles.flag}>{country.flag}</Emoji>
                     <View
                       style={[styles.tick, { borderColor: country.fg }, selected && { backgroundColor: country.fg }]}>
                       {selected ? <Icon icon={Check} size={15} color={country.bg} strokeWidth={3.5} /> : null}
@@ -109,6 +104,7 @@ export function InterestsForm({ submitLabel, onSaved, firstTime = false, onLogin
 }
 
 const useStyles = makeStyles(() => ({
+  flag: { fontSize: 21, lineHeight: 28 },
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
   title: { marginTop: spacing.lg },
   footer: { gap: spacing.sm },

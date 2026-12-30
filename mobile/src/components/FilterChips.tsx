@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Globe, Leaf, Timer } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useInterestsStore } from '@/store/interestsStore';
@@ -7,6 +7,7 @@ import { spacing } from '@/theme';
 import type { DishFilters } from '@/types/api';
 import { pickedCuisines } from '@/utils/dishFilters';
 import { Chip } from './Chip';
+import { SideScroll } from './SideScroll';
 
 export const QUICK_MINUTES = 30;
 
@@ -57,10 +58,7 @@ export function FilterChips({ value, onChange, showAll, oneCountry }: FilterChip
   ];
 
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={[styles.row, { flexDirection: 'row' }]}>
+    <SideScroll contentContainerStyle={styles.row}>
       {chips.map(chip => (
         <Chip
           key={chip.key}
@@ -71,10 +69,10 @@ export function FilterChips({ value, onChange, showAll, oneCountry }: FilterChip
           testID={`filter-${chip.key}`}
         />
       ))}
-    </ScrollView>
+    </SideScroll>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingVertical: spacing.xs, flexGrow: 1 },
+  row: { gap: spacing.sm, paddingVertical: spacing.xs },
 });

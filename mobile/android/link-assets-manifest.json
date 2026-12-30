@@ -22,8 +22,20 @@
       "sha1": "299fddbc5d83a89f329fd2d3c0a0d5099c881e49"
     },
     {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-Bold.ttf",
+      "sha1": "e8d729060ccf2ee9fed92e5b4d63b19f6bb64538"
+    },
+    {
+      "path": "src/assets/fonts/NotoNastaliqUrdu-Regular.ttf",
+      "sha1": "dfb8f5e2a9f6a6b3b8f00de72fc21ffb1c7965ce"
+    },
+    {
       "path": "src/assets/fonts/OFL-BricolageGrotesque.txt",
       "sha1": "f63c11ad3638f6ccc44b188755fea3db7ad4405a"
+    },
+    {
+      "path": "src/assets/fonts/OFL-NotoNastaliqUrdu.txt",
+      "sha1": "50c8861cd8ea3722488deb2d9134b3a2e9cfda68"
     }
   ]
 }

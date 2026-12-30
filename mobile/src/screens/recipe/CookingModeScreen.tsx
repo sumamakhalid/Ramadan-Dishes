@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, ErrorState, Icon, LoadingSkeleton, Row, StatusBarIcons } from '@/components';
 import { useDish } from '@/hooks/api';
 import type { RootStackScreenProps } from '@/navigation/types';
-import { HIT_SLOP, fontFor, makeStyles, radius, spacing, useColors } from '@/theme';
+import { HIT_SLOP, makeStyles, radius, spacing, useColors, useTypography } from '@/theme';
 import { cuisineColors } from '@/utils/cuisines';
 import { haptics } from '@/utils/haptics';
 
@@ -21,6 +21,7 @@ export function CookingModeScreen({ navigation, route }: RootStackScreenProps<'C
   useKeepAwake(); // the screen stays on while cooking
 
   const { t } = useTranslation();
+  const { isRTL } = useTypography();
   const insets = useSafeAreaInsets();
   const { data: dish, isLoading, error, refetch } = useDish(route.params.slug);
   const steps = useMemo(() => dish?.steps ?? [], [dish]);
@@ -67,11 +68,11 @@ export function CookingModeScreen({ navigation, route }: RootStackScreenProps<'C
           if (Math.abs(g.dx) < SWIPE_DISTANCE) {
             return;
           }
-          const forward = g.dx < 0;
+          const forward = isRTL ? g.dx > 0 : g.dx < 0;
           go(forward ? 1 : -1);
         },
       }),
-    [go],
+    [go, isRTL],
   );
 
   const close = () => {
@@ -85,7 +86,7 @@ export function CookingModeScreen({ navigation, route }: RootStackScreenProps<'C
     }
   };
 
-  const offset = 40 * direction.current;
+  const offset = (isRTL ? -40 : 40) * direction.current;
 
   return (
     <View
@@ -167,7 +168,9 @@ export function CookingModeScreen({ navigation, route }: RootStackScreenProps<'C
                     {t('cookingMode.stepOf', { current: index + 1, total })}
                   </AppText>
                   <AppText
-                    style={[fontFor(text.length > LONG_STEP ? 25 : 32, 'bold'), { color: fg }]}
+                    variant={text.length > LONG_STEP ? 'h2' : 'h1'}
+                    weight="bold"
+                    style={{ color: fg }}
                     testID="cooking-step-text">
                     {text}
                   </AppText>

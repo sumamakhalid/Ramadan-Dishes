@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, StyleProp, StyleSheet, ViewStyle } from 'react-native';
+import { Pressable, StyleProp, ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing } from '@/theme';
 import { cuisineColors } from '@/utils/cuisines';
 import { AppText } from './AppText';
 import { Plate } from './Plate';
@@ -16,6 +16,7 @@ interface CuisineTileProps {
 
 /** A country in its own colour, with one of its dishes peeking in from the corner. */
 export function CuisineTile({ cuisine, count, imageUrl, onPress, style }: CuisineTileProps) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { bg, fg } = cuisineColors(cuisine);
   const name = t(`interests.options.${cuisine}`);
@@ -38,9 +39,9 @@ export function CuisineTile({ cuisine, count, imageUrl, onPress, style }: Cuisin
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   tile: { height: 150, borderRadius: radius.card, padding: spacing.lg, overflow: 'hidden' },
   pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
   plate: { position: 'absolute', right: -22, bottom: -22 },
   name: { fontSize: 19, lineHeight: 22 },
-});
+}));

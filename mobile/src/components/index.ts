@@ -1,6 +1,10 @@
 export { AppText } from './AppText';
 export type { AppTextProps } from './AppText';
-export { Row } from './Row';
+export { Row, useDirection } from './Row';
+export { SideScroll } from './SideScroll';
+export { Emoji } from './Emoji';
+export { LanguageSheet } from './LanguageSheet';
+export { LanguageToggle } from './LanguageToggle';
 export { Icon } from './Icon';
 export { CachedImage } from './CachedImage';
 export { Button } from './Button';

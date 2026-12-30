@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import { Pressable, StyleProp, View, ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Category } from '@/types/api';
-import { ColorBlock, Colors, radius, spacing, useColors } from '@/theme';
+import { ColorBlock, Colors, makeStyles, radius, spacing, useColors } from '@/theme';
 import { AppText } from './AppText';
 import { Plate } from './Plate';
 
@@ -30,6 +30,7 @@ export const CategoryCard = React.memo(function CategoryCardView({
   variant = 'wide',
   style,
 }: CategoryCardProps) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { bg, fg } = blockFor(category.slug, useColors());
   const tile = variant === 'tile';
@@ -64,12 +65,12 @@ export const CategoryCard = React.memo(function CategoryCardView({
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   card: { borderRadius: radius.card, overflow: 'hidden', padding: spacing.lg },
   wide: { height: 118, justifyContent: 'center' },
-  wideText: { maxWidth: '62%', gap: spacing.xxs },
+  wideText: { alignSelf: 'flex-start', maxWidth: '62%', gap: spacing.xxs },
   widePlate: { position: 'absolute', right: -20, top: -16 },
   tile: { width: 138, height: 148 },
   tilePlate: { position: 'absolute', right: -16, bottom: -18 },
   pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
-});
+}));

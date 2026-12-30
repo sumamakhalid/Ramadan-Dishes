@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { BackHandler, StyleSheet, TextInput, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Lock, Mail } from 'lucide-react-native';
 import { useForm } from 'react-hook-form';
@@ -19,7 +20,6 @@ export function LoginScreen({ navigation }: RootStackScreenProps<'Login'>) {
   const schemas = useAuthSchemas();
   const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const continueAsGuest = useAuthStore(s => s.continueAsGuest);
-  const sessionExpired = useAuthStore(s => s.sessionExpired);
   const login = useLogin();
   const google = useGoogleSignIn();
 
@@ -28,11 +28,16 @@ export function LoginScreen({ navigation }: RootStackScreenProps<'Login'>) {
     defaultValues: { email: '', password: '' },
   });
 
-  useEffect(() => {
-    if (sessionExpired) {
-      toast.info(t('auth.sessionExpired'));
-    }
-  }, [sessionExpired, t]);
+  // Android Back returns to the recipes instead of closing the app.
+  useFocusEffect(
+    useCallback(() => {
+      const back = BackHandler.addEventListener('hardwareBackPress', () => {
+        continueAsGuest();
+        return true;
+      });
+      return () => back.remove();
+    }, [continueAsGuest]),
+  );
 
   const onSubmit = form.handleSubmit(values =>
     login.mutate(values, {

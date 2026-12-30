@@ -15,8 +15,9 @@ import {
   Row,
   SectionHeader,
   Skeleton,
+  useDirection,
 } from '@/components';
-import { useCatalogue, useCategories, useDishesForMe, useMyDishes, usePopularForMe } from '@/hooks/api';
+import { useCatalogue, useCategories, useDishesForMe, useMyDishes, usePopularForMe, useRamadanTabs } from '@/hooks/api';
 import type { AppTabScreenProps } from '@/navigation/types';
 import { useAboutYouStore } from '@/store/aboutYouStore';
 import { useAuthStore } from '@/store/authStore';
@@ -32,12 +33,19 @@ import { ActionTile } from './ActionTile';
 import { HeroCard } from './HeroCard';
 import { MakingDishesCard } from './MakingDishesCard';
 import { PreparingDishes } from './PreparingDishes';
+import { RamadanHome } from './RamadanHome';
 
-export function HomeScreen({ navigation }: AppTabScreenProps<'Home'>) {
+/** Sehri and Iftar during Ramadan, the normal home when the admin switches that off. */
+export function HomeScreen(props: AppTabScreenProps<'Home'>) {
+  return useRamadanTabs() ? <RamadanHome {...props} /> : <NormalHome {...props} />;
+}
+
+function NormalHome({ navigation }: AppTabScreenProps<'Home'>) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const { isRTL } = useDirection();
   const user = useAuthStore(s => s.user);
   const loggedIn = useAuthStore(s => s.status === 'authenticated');
   const categories = useCategories();
@@ -94,6 +102,8 @@ export function HomeScreen({ navigation }: AppTabScreenProps<'Home'>) {
   const dishRow = (dishes: DishListItem[] | undefined, testID: string) => (
     <FlatList
       horizontal
+      // In Urdu the row starts at the right and scrolls to the left.
+      inverted={isRTL}
       data={dishes?.filter(dish => dish.id !== hero?.id)}
       keyExtractor={item => String(item.id)}
       style={styles.row}
@@ -232,6 +242,7 @@ export function HomeScreen({ navigation }: AppTabScreenProps<'Home'>) {
         ) : (
           <FlatList
             horizontal
+            inverted={isRTL}
             data={meals}
             keyExtractor={item => String(item.id)}
             style={styles.row}

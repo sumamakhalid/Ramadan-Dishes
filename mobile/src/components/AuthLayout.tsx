@@ -101,6 +101,7 @@ const useStyles = makeStyles(colors => ({
   dotOne: { width: 190, height: 190, right: -60, top: -40, backgroundColor: '#F7B32B' },
   dotTwo: { width: 84, height: 84, right: 104, top: 72, backgroundColor: colors.pink },
   logo: {
+    alignSelf: 'flex-start',
     width: 104,
     height: 104,
     borderRadius: 52,

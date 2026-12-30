@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, DimensionValue, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { radius, spacing, useColors } from '@/theme';
+import { Animated, DimensionValue, StyleProp, View, ViewStyle } from 'react-native';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 interface SkeletonProps {
   width?: DimensionValue;
@@ -38,6 +38,7 @@ interface LoadingSkeletonProps {
 
 /** Ready-made skeletons that match the real components' shapes. */
 export function LoadingSkeleton({ variant = 'list', count = 3, style }: LoadingSkeletonProps) {
+  const styles = useStyles();
   const items = Array.from({ length: count });
 
   switch (variant) {
@@ -105,7 +106,7 @@ export function LoadingSkeleton({ variant = 'list', count = 3, style }: LoadingS
   }
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   rowWrap: { flexDirection: 'row', gap: spacing.md },
   dishCard: { width: 184 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.lg },
@@ -116,4 +117,4 @@ const styles = StyleSheet.create({
   gapXs: { marginTop: spacing.xs },
   gapSm: { marginTop: spacing.sm },
   gapMd: { marginTop: spacing.md },
-});
+}));

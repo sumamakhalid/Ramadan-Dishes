@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Heart, House, Compass, LucideIcon, UserRound } from 'lucide-react-native';
@@ -8,6 +8,7 @@ import { CategoriesScreen } from '@/screens/categories/CategoriesScreen';
 import { FavoritesScreen } from '@/screens/favorites/FavoritesScreen';
 import { HomeScreen } from '@/screens/home/HomeScreen';
 import { ProfileScreen } from '@/screens/profile/ProfileScreen';
+import { useLanguageStore } from '@/store/languageStore';
 import { usePreparedStore } from '@/store/preparedStore';
 import { makeStyles, spacing, useColors } from '@/theme';
 import type { AppTabParamList } from './types';
@@ -15,7 +16,7 @@ import type { AppTabParamList } from './types';
 const Tab = createBottomTabNavigator<AppTabParamList>();
 
 /** Icon + label area, excluding the device's bottom inset. */
-const BAR_HEIGHT = 64;
+const BAR_HEIGHT = { en: 64, ur: 82 };
 /**
  * Some phones (e.g. gesture navigation on TECNO) report a 0 bottom inset, which
  * would put the labels right on the screen edge; always keep a little padding.
@@ -33,6 +34,9 @@ export function AppTabs() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const language = useLanguageStore(s => s.language);
+  // Home comes first in reading order: on the right in Urdu.
+  const tabs = useMemo(() => (language === 'ur' ? [...TABS].reverse() : TABS), [language]);
   const insets = useSafeAreaInsets();
   const preparing = usePreparedStore(s => s.preparing);
   const bottomPadding = Math.max(insets.bottom, MIN_BOTTOM_PADDING);
@@ -46,11 +50,11 @@ export function AppTabs() {
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: [
           styles.tabBar,
-          { height: BAR_HEIGHT + bottomPadding, paddingBottom: bottomPadding },
+          { height: BAR_HEIGHT[language] + bottomPadding, paddingBottom: bottomPadding },
           preparing && route.name === 'Home' && styles.hidden,
         ],
       })}>
-      {TABS.map(tab => (
+      {tabs.map(tab => (
         <Tab.Screen
           key={tab.name}
           name={tab.name}

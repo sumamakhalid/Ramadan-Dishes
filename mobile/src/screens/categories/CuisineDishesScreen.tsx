@@ -59,7 +59,7 @@ export function CuisineDishesScreen({ navigation, route }: RootStackScreenProps<
           accessibilityLabel={t('common.back')}
           style={styles.back}
           testID="cuisine-back">
-          <Icon icon={ArrowLeft} size={24} color={fg} strokeWidth={2.5} />
+          <Icon icon={ArrowLeft} directional size={24} color={fg} strokeWidth={2.5} />
         </Pressable>
         <View style={styles.title}>
           <AppText
@@ -145,8 +145,8 @@ const useStyles = makeStyles(colors => ({
     justifyContent: 'space-between',
   },
   plate: { position: 'absolute', right: -54 },
-  back: { width: 44, height: 44, justifyContent: 'center' },
-  title: { width: '62%', gap: spacing.sm },
-  column: { justifyContent: 'space-between', marginBottom: spacing.xxl },
+  back: { alignSelf: 'flex-start', width: 44, height: 44, justifyContent: 'center' },
+  title: { alignSelf: 'flex-start', width: '62%', gap: spacing.sm },
+  column: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.xxl },
   card: { width: '48%' },
 }));

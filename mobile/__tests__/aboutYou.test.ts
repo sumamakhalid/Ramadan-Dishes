@@ -45,7 +45,7 @@ describe('about you', () => {
     expect(Object.keys(labels.regions).sort()).toEqual(REGIONS.map(o => o.id).sort());
     expect(Object.keys(labels.foodOptions).sort()).toEqual(FOODS.map(o => o.id).sort());
     expect(Object.keys(labels.diets)).toEqual(DIETS.map(o => o.id));
-    expect(nationalityOptions.find(o => o.id === 'PK')).toEqual({ id: 'PK', label: 'Pakistani', emoji: '🇵🇰' });
+    expect(nationalityOptions('en').find(o => o.id === 'PK')).toEqual({ id: 'PK', label: 'Pakistani', emoji: '🇵🇰' });
   });
 });
 

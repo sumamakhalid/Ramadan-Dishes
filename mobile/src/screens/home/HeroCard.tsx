@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Plate, Row } from '@/components';
-import { radius, spacing, useColors } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 import type { DishListItem } from '@/types/api';
 import { cuisineColors, CUISINES } from '@/utils/cuisines';
 
@@ -13,6 +13,7 @@ const LETTER_WIDTH = 0.6;
 
 /** The one dish Home opens with, in its country's colour. */
 export function HeroCard({ dish, note, onPress }: { dish: DishListItem; note: string; onPress: () => void }) {
+  const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const { bg, fg } = cuisineColors(dish.cuisine);
@@ -57,7 +58,7 @@ export function HeroCard({ dish, note, onPress }: { dish: DishListItem; note: st
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   card: {
     minHeight: 268,
     borderRadius: radius.xl,
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
   },
   pressed: { transform: [{ scale: 0.985 }] },
   plate: { position: 'absolute', right: -74, top: 16 },
-  text: { width: `${TEXT_SHARE * 100}%`, gap: spacing.sm },
+  text: { alignSelf: 'flex-start', width: `${TEXT_SHARE * 100}%`, gap: spacing.sm },
   pill: {
     alignSelf: 'flex-start',
     backgroundColor: '#FFFFFF',
@@ -76,4 +77,4 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: spacing.xl,
   },
-});
+}));

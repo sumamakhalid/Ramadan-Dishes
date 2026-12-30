@@ -3,6 +3,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { LucideIcon, X } from 'lucide-react-native';
 import { HIT_SLOP, radius, spacing, useColors } from '@/theme';
 import { AppText } from './AppText';
+import { Emoji } from './Emoji';
 import { Icon } from './Icon';
 import { Row } from './Row';
 
@@ -55,7 +56,7 @@ export function Chip({
         pressed && styles.pressed,
       ]}>
       <Row gap={spacing.xs + 2}>
-        {leading ? <AppText variant={size === 'sm' ? 'caption' : 'label'}>{leading}</AppText> : null}
+        {leading ? <Emoji style={size === 'sm' ? styles.emojiSmall : styles.emoji}>{leading}</Emoji> : null}
         {icon ? <Icon icon={icon} size={size === 'sm' ? 14 : 17} color={fg} strokeWidth={2.3} /> : null}
         <AppText
           variant={size === 'sm' ? 'caption' : 'label'}
@@ -76,6 +77,8 @@ export function Chip({
 
 const styles = StyleSheet.create({
   chip: { borderRadius: radius.pill, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: 'center' },
+  emoji: { fontSize: 15, lineHeight: 21 },
+  emojiSmall: { fontSize: 13, lineHeight: 18 },
   small: { minHeight: 32, paddingHorizontal: spacing.md },
   pressed: { opacity: 0.75, transform: [{ scale: 0.97 }] },
 });

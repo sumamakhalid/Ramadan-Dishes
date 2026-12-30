@@ -18,6 +18,7 @@ import {
   Row,
   Skeleton,
   SpiceIndicator,
+  useDirection,
 } from '@/components';
 import { useCategories, useRandomDish } from '@/hooks/api';
 import { useShakeToRandomize } from '@/hooks/useShakeToRandomize';
@@ -64,7 +65,8 @@ export function RandomDishScreen({ navigation, route }: RootStackScreenProps<'Ra
     setCategory(undefined);
   };
 
-  const slideFrom = 40;
+  const { isRTL } = useDirection();
+  const slideFrom = isRTL ? -40 : 40;
   const { bg, fg } = cuisineColors(dish?.cuisine);
   const country = dish?.cuisine ? CUISINES[dish.cuisine] : undefined;
 

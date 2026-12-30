@@ -18,23 +18,23 @@ class AppSettingsAndEventsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_ramadan_tabs_are_off_until_the_admin_turns_them_on(): void
+    public function test_ramadan_tabs_are_on_until_the_admin_turns_them_off(): void
     {
         $this->getJson('/api/v1/settings')->assertOk()->assertExactJsonStructure(['success', 'message', 'data' => ['ramadan_tabs']])
-            ->assertJsonPath('data.ramadan_tabs', false);
+            ->assertJsonPath('data.ramadan_tabs', true);
 
         Filament::setCurrentPanel('admin');
         $this->actingAs(User::factory()->admin()->create());
         Livewire::test(ManageAppSettings::class)
-            ->assertSchemaStateSet([AppSetting::RAMADAN_TABS => false])
-            ->fillForm([AppSetting::RAMADAN_TABS => true])
+            ->assertSchemaStateSet([AppSetting::RAMADAN_TABS => true])
+            ->fillForm([AppSetting::RAMADAN_TABS => false])
             ->call('save')
             ->assertHasNoFormErrors();
 
-        $this->getJson('/api/v1/settings')->assertJsonPath('data.ramadan_tabs', true);
-
-        Livewire::test(ManageAppSettings::class)->fillForm([AppSetting::RAMADAN_TABS => false])->call('save');
         $this->getJson('/api/v1/settings')->assertJsonPath('data.ramadan_tabs', false);
+
+        Livewire::test(ManageAppSettings::class)->fillForm([AppSetting::RAMADAN_TABS => true])->call('save');
+        $this->getJson('/api/v1/settings')->assertJsonPath('data.ramadan_tabs', true);
     }
 
     public function test_only_admins_can_open_the_settings_page(): void

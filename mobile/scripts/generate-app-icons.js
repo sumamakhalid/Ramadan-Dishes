@@ -6,6 +6,7 @@
  * Replace those files with the final artwork (SVG or 1024px PNG) and run:
  *   node scripts/generate-app-icons.js
  */
+const { Buffer } = require('buffer');
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -22,7 +23,9 @@ const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 async function png(input, size, output, { round = false } = {}) {
   let image = sharp(input, { density: 512 }).resize(size, size);
   if (round) {
-    const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`);
+    const mask = Buffer.from(
+      `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`,
+    );
     image = image.composite([{ input: mask, blend: 'dest-in' }]);
   }
   fs.mkdirSync(path.dirname(output), { recursive: true });

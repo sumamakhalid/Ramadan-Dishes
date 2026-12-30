@@ -1,14 +1,16 @@
 import { useCallback, useMemo, useState } from 'react';
 import { QueryClient, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { contentApi } from '@/api/endpoints';
+import { trackEvent } from '@/api/endpoints/events';
 import { ApiError } from '@/api/errors';
 import i18n from '@/i18n';
 import { queryKeys } from '@/api/queryKeys';
 import { useAuthStore } from '@/store/authStore';
 import { useAboutYouStore } from '@/store/aboutYouStore';
 import { useInterestsStore } from '@/store/interestsStore';
+import { getLanguage } from '@/store/languageStore';
 import { useGuestHistoryStore } from '@/store/guestHistoryStore';
-import type { DishDetail, Paginated, RandomDishFilters } from '@/types/api';
+import type { DishDetail, Meal, Paginated, RandomDishFilters } from '@/types/api';
 import { filterDishes, fromCuisines, pickedCuisines, pickRandom } from '@/utils/dishFilters';
 
 /** next page param for Laravel-style pagination meta */
@@ -57,11 +59,26 @@ export function usePopularForMe() {
   return { data: personal ? mine : popular.data, isLoading, isError, isRefetching, error, refetch };
 }
 
+/** Until the server has answered once, the Ramadan home is shown. */
+export function useRamadanTabs(): boolean {
+  const { data } = useQuery({ queryKey: queryKeys.settings, queryFn: contentApi.getSettings });
+  return data?.ramadan_tabs ?? true;
+}
+
+export function useMealDishes(meal: Meal) {
+  return useQuery({ queryKey: queryKeys.mealDishes(meal), queryFn: () => contentApi.getMealDishes(meal) });
+}
+
 export function useSearchDishes(query: string) {
   const q = query.trim();
   return useInfiniteQuery({
     queryKey: queryKeys.search(q),
-    queryFn: ({ pageParam }) => contentApi.searchDishes(q, pageParam),
+    queryFn: ({ pageParam }) => {
+      if (pageParam === 1) {
+        trackEvent('search');
+      }
+      return contentApi.searchDishes(q, pageParam);
+    },
     initialPageParam: 1,
     getNextPageParam: nextPage,
     enabled: q.length >= 2,
@@ -79,7 +96,10 @@ export function useIngredients() {
 export function useMatchDishes(ingredientIds: number[], category?: string) {
   return useQuery({
     queryKey: queryKeys.match(ingredientIds, category),
-    queryFn: () => contentApi.matchDishes(ingredientIds, category),
+    queryFn: () => {
+      trackEvent('search');
+      return contentApi.matchDishes(ingredientIds, category);
+    },
     enabled: ingredientIds.length > 0,
   });
 }
@@ -148,7 +168,7 @@ let lastCachedPickId: number | null = null;
 /** A random cached recipe that fits the filters, avoiding the last pick. */
 function pickCachedDish(queryClient: QueryClient, filters: RandomDishFilters): DishDetail | null {
   const cached = queryClient
-    .getQueriesData<DishDetail>({ queryKey: ['dish'] })
+    .getQueriesData<DishDetail>({ queryKey: ['dish', getLanguage()] })
     .map(([, data]) => data)
     .filter((d): d is DishDetail => !!d && Array.isArray(d.categories))
     .filter(d => !filters.category || d.categories.some(c => c.slug === filters.category))

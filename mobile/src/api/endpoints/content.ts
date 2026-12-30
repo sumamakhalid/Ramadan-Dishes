@@ -1,6 +1,7 @@
 import { request, requestPage } from '../client';
 import type { Taste } from '@/utils/taste';
 import type {
+  AppSettings,
   CatalogueDish,
   Category,
   DishDetail,
@@ -8,6 +9,7 @@ import type {
   DishListItem,
   IngredientGroup,
   MatchResult,
+  Meal,
   RandomDishFilters,
 } from '@/types/api';
 
@@ -37,6 +39,23 @@ export const getCatalogue = () => request<CatalogueDish[]>({ method: 'GET', url:
 /** Has the AI make one dish that is missing for these answers. Writing and drawing it takes a while. */
 export const makeDishForMe = (taste: Taste) =>
   request<DishForMe>({ method: 'POST', url: '/dishes/for-me', data: taste, timeout: 110_000 });
+
+export const getSettings = () => request<AppSettings>({ method: 'GET', url: '/settings' });
+
+/** All dishes for sehri or iftar, page after page. */
+export async function getMealDishes(meal: Meal): Promise<DishListItem[]> {
+  const dishes: DishListItem[] = [];
+  for (let page = 1, last = 1; page <= last; page++) {
+    const { items, meta } = await requestPage<DishListItem>({
+      method: 'GET',
+      url: '/dishes',
+      params: { meal, per_page: 100, page },
+    });
+    dishes.push(...items);
+    last = meta.last_page;
+  }
+  return dishes;
+}
 
 export const searchDishes = (query: string, page = 1) =>
   requestPage<DishListItem>({ method: 'GET', url: '/dishes/search', params: { q: query, page } });

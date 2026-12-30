@@ -115,7 +115,7 @@ export function SearchScreen({ navigation, route }: RootStackScreenProps<'Search
         )}
 
         <SectionHeader title={t('search.popular')} />
-        <View style={[styles.chips, { flexDirection: 'row' }]}>
+        <View style={styles.chips}>
           {popular.data?.slice(0, 10).map(dish => (
             <Chip
               key={dish.id}
@@ -185,6 +185,6 @@ const useStyles = makeStyles(colors => ({
   },
   hint: { marginTop: spacing.sm },
   recentRow: { minHeight: 48 },
-  chips: { flexWrap: 'wrap', gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   footer: { marginVertical: spacing.lg },
 }));

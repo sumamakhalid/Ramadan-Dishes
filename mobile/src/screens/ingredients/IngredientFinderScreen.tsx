@@ -3,7 +3,21 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Check, Info, Search, SearchX } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, Button, Chip, EmptyState, ErrorState, Icon, Input, Row, Skeleton, TextLink } from '@/components';
+import {
+  AppText,
+  Button,
+  Chip,
+  Emoji,
+  EmptyState,
+  ErrorState,
+  Icon,
+  Input,
+  Row,
+  SideScroll,
+  Skeleton,
+  TextLink,
+  useDirection,
+} from '@/components';
 import { useCategories, useIngredients } from '@/hooks/api';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { useKitchenStore } from '@/store/kitchenStore';
@@ -63,7 +77,7 @@ export function IngredientFinderScreen({ navigation }: RootStackScreenProps<'Ing
 
   const selectedList = ingredientIds.map(id => byId.get(id)).filter((i): i is Ingredient => !!i);
   const count = selectedList.length;
-  const row = 'row';
+  const { row } = useDirection();
 
   return (
     <View style={styles.root} testID="ingredient-finder">
@@ -96,10 +110,7 @@ export function IngredientFinderScreen({ navigation }: RootStackScreenProps<'Ing
               </AppText>
               <TextLink label={t('ingredientFinder.clearAll')} onPress={clear} testID="clear-all" />
             </Row>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={[styles.chipRow, { flexDirection: row }]}>
+            <SideScroll contentContainerStyle={styles.chipRow}>
               {selectedList.map(i => (
                 <Chip
                   key={i.id}
@@ -110,7 +121,7 @@ export function IngredientFinderScreen({ navigation }: RootStackScreenProps<'Ing
                   testID={`selected-${i.slug}`}
                 />
               ))}
-            </ScrollView>
+            </SideScroll>
           </View>
         ) : (
           <AppText variant="caption" color="muted" style={styles.hint}>
@@ -122,10 +133,7 @@ export function IngredientFinderScreen({ navigation }: RootStackScreenProps<'Ing
         <AppText variant="label" style={styles.sectionLabel}>
           {t('ingredientFinder.filterByCategory')}
         </AppText>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[styles.chipRow, { flexDirection: row }]}>
+        <SideScroll contentContainerStyle={styles.chipRow}>
           <Chip
             label={t('ingredientFinder.anyCategory')}
             selected={!category}
@@ -141,7 +149,7 @@ export function IngredientFinderScreen({ navigation }: RootStackScreenProps<'Ing
               testID={`cat-${c.slug}`}
             />
           ))}
-        </ScrollView>
+        </SideScroll>
 
         <Row gap={spacing.xs} align="flex-start" style={styles.pantry}>
           <Icon icon={Info} size={16} color={colors.secondary} />
@@ -224,13 +232,11 @@ function IngredientTile({
       style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}
       testID={`tile-${ingredient.slug}`}>
       {selected ? (
-        <View style={[styles.check, { right: spacing.sm }]}>
+        <View style={styles.check}>
           <Icon icon={Check} size={13} color={colors.white} strokeWidth={3} />
         </View>
       ) : null}
-      <AppText style={styles.tileIcon} align="center">
-        {ingredient.icon ?? '🍽️'}
-      </AppText>
+      <Emoji style={styles.tileIcon}>{ingredient.icon ?? '🍽️'}</Emoji>
       <AppText
         variant="caption"
         weight={selected ? 'bold' : 'medium'}
@@ -274,6 +280,7 @@ const useStyles = makeStyles(colors => ({
   tileIcon: { fontSize: 32, lineHeight: 42 },
   check: {
     position: 'absolute',
+    right: spacing.sm,
     top: spacing.sm,
     width: 22,
     height: 22,

@@ -4,7 +4,7 @@ Laravel REST API and admin panel for the "Ramadan Dishes" Pakistani recipe app.
 
 ## Requirements
 
-- PHP 8.3+ with the `gd`, `mbstring`, `pdo_mysql` extensions
+- PHP 8.4+ with the `gd`, `mbstring`, `pdo_mysql` extensions
 - Composer 2
 - MySQL 8 (SQLite also works for local development and tests)
 
@@ -21,7 +21,7 @@ Edit `.env`:
 
 | Variable | Purpose |
 | --- | --- |
-| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (create the `what_to_cook` database first) |
+| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (create the `ramadan_dishes` database first) |
 | `APP_URL` | Base URL used to build image URLs, e.g. `http://localhost:8000` (use your LAN IP when testing on a phone) |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin account created by the seeder (skipped if the password is empty) |
 | `SEED_PLACEHOLDER_IMAGES` | Generate local placeholder images for seeded dishes/categories (default `true`) |
@@ -31,7 +31,7 @@ Edit `.env`:
 Then:
 
 ```bash
-php artisan migrate --seed     # tables + 5 categories, 67 ingredients, 25 dishes, admin user
+php artisan migrate --seed     # tables, categories, ingredients, dishes, admin user
 php artisan storage:link       # exposes storage/app/public at /storage
 php artisan serve              # http://localhost:8000
 ```
@@ -45,7 +45,7 @@ To start over: `php artisan migrate:fresh --seed`.
 - Every response is `{ "success": bool, "message": string, "data": ... }`.
   Validation errors are `422` with `data.errors` keyed by field; unauthenticated is `401`;
   rate-limited is `429` (with `Retry-After`).
-- Content and messages are in English.
+- Content and messages are in English, or in Urdu with `Accept-Language: ur`.
 - Authenticate with `Authorization: Bearer <token>` (Sanctum personal access tokens).
 
 ## Auth endpoints
@@ -144,7 +144,7 @@ php artisan tinker --execute='App\Models\User::where("email","you@example.com")-
   publish/unpublish/delete, and a *Duplicate* row action that creates an unpublished copy.
 - **Ramadan and approval:** dishes have Sehri/Iftar tags, an iftar type, a source credit and an
   *Approved* switch. Bulk actions approve dishes and set their Ramadan meals.
-- **App settings:** turns the Ramadan tabs in the app on or off.
+- **App settings:** turns the Ramadan tabs in the app on (the default) or off.
 - **Categories:** drag to reorder; deleting a category that still has dishes is blocked.
 - **Ingredients:** filters for group / common / pantry staple; deleting an ingredient used
   in a dish is blocked.
@@ -188,6 +188,8 @@ Seed content lives in plain PHP arrays so it is easy to review and extend:
 - `database/seeders/data/categories.php`
 - `database/seeders/data/ingredients.php`
 - `database/seeders/data/dishes/ramadan.php` (its comment shows the format)
+- `database/seeders/data/photos/{dish slug}.jpg`: a dish's photo, used while the dish has none. Name the
+  photographer on the credits page (`resources/views/public/credits.blade.php`)
 - `database/seeders/data/urdu.json`: Urdu names of categories and ingredients
 
 ## Tests

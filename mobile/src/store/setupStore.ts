@@ -3,8 +3,7 @@ import { storage } from '@/utils/storage';
 import { answerKey, isGuestOwner } from './answerOwner';
 
 /**
- * Questions, in order. The first two follow the intro screens, before login;
- * the last one is only for someone who just created an account.
+ * Questions, in order, for someone who has an account. The app itself opens without asking anything.
  */
 const STEPS = ['interests', 'aboutYou', 'details'] as const;
 export type SetupStep = (typeof STEPS)[number];
@@ -18,8 +17,6 @@ interface SetupState {
   hydrate: () => Promise<void>;
   start: (from?: SetupStep) => void;
   next: () => void;
-  /** Straight to login, for people whose account has the answers. Without one they are asked after all. */
-  skipToLogin: () => void;
 }
 
 /** Saved after every step, so closing the app halfway continues where it stopped. */
@@ -36,10 +33,6 @@ export const useSetupStore = create<SetupState>((set, get) => {
       set({ step: STEPS.find(step => step === saved) ?? null });
     },
     start: (from = STEPS[0]) => go(from),
-    skipToLogin: () => {
-      set({ step: null });
-      storage.remove(answerKey('setupStep'));
-    },
     next: () => {
       const { step } = get();
       const following = step ? STEPS[STEPS.indexOf(step) + 1] ?? null : null;

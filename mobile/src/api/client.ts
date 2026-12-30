@@ -1,5 +1,6 @@
 import axios, { AxiosRequestConfig } from 'axios';
 import { API_BASE_URL, API_TIMEOUT_MS } from '@/config/env';
+import { getLanguage } from '@/store/languageStore';
 import type { ApiEnvelope, Paginated } from '@/types/api';
 import { toApiError } from './errors';
 
@@ -26,7 +27,7 @@ http.interceptors.request.use(config => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-  config.headers['Accept-Language'] = 'en';
+  config.headers['Accept-Language'] = getLanguage();
   return config;
 });
 

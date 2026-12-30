@@ -72,7 +72,7 @@ export function EditProfileScreen({ navigation }: RootStackScreenProps<'EditProf
           accessibilityLabel={t('profile.changePhoto')}
           testID="edit-photo">
           <Avatar uri={avatar?.uri ?? user?.avatar_url} name={user?.name} size={112} />
-          <View style={[styles.camera, { right: 0 }]}>
+          <View style={styles.camera}>
             <Icon icon={Camera} size={18} color={colors.onInk} />
           </View>
         </Pressable>
@@ -112,6 +112,7 @@ const useStyles = makeStyles(colors => ({
   photo: { alignItems: 'center' },
   camera: {
     position: 'absolute',
+    right: 0,
     bottom: 0,
     width: 36,
     height: 36,

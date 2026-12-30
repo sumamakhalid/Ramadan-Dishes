@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleProp, StyleSheet, ViewStyle } from 'react-native';
+import { Pressable, StyleProp, ViewStyle } from 'react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { AppText, Icon } from '@/components';
-import { radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing } from '@/theme';
 
 interface ActionTileProps {
   icon: LucideIcon;
@@ -17,6 +17,7 @@ interface ActionTileProps {
 
 /** A block of colour that starts something, e.g. "Surprise me". */
 export function ActionTile({ icon, title, subtitle, bg, fg, onPress, style, testID }: ActionTileProps) {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -34,8 +35,15 @@ export function ActionTile({ icon, title, subtitle, bg, fg, onPress, style, test
   );
 }
 
-const styles = StyleSheet.create({
-  tile: { flex: 1, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.xs, minHeight: 142 },
+const useStyles = makeStyles(() => ({
+  tile: {
+    flex: 1,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    gap: spacing.xs,
+    minHeight: 142,
+    alignItems: 'flex-start',
+  },
   title: { marginTop: 'auto', paddingTop: spacing.md, fontSize: 19, lineHeight: 22 },
   pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
-});
+}));

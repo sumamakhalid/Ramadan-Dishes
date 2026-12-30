@@ -73,6 +73,12 @@ class DishSeeder extends Seeder
             ]);
         }
 
+        // A photo chosen in the admin panel stays.
+        $photo = __DIR__."/data/photos/{$dish->slug}.jpg";
+        if (! $dish->image && is_file($photo)) {
+            $dish->update(['image' => $images->storeFile($photo, $dish->slug)]);
+        }
+
         if (config('ramadandishes.seed_placeholder_images') && ! $dish->image) {
             $dish->update(['image' => $images->storePlaceholder($dish->slug, $color)]);
         }

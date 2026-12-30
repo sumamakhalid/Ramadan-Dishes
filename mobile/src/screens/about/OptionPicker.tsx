@@ -3,7 +3,7 @@ import { FlatList, Modal, Pressable, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Check, ChevronDown, Search, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, EmptyState, Icon, Input, Row } from '@/components';
+import { AppText, Emoji, EmptyState, Icon, Input, Row } from '@/components';
 import { HIT_SLOP, makeStyles, radius, spacing, useColors } from '@/theme';
 
 export interface PickerOption {
@@ -68,7 +68,7 @@ export function OptionPicker({
         style={({ pressed }) => [styles.field, pressed && styles.pressed]}
         testID={testID}>
         <Row gap={spacing.sm}>
-          {selected ? <AppText variant="body">{selected.emoji}</AppText> : null}
+          {selected ? <Emoji style={styles.emoji}>{selected.emoji}</Emoji> : null}
           <AppText variant="body" color={selected ? 'text' : 'muted'} style={styles.flex} numberOfLines={1}>
             {selected?.label ?? placeholder}
           </AppText>
@@ -157,7 +157,7 @@ function OptionRow({ label, emoji, selected = false, onPress, testID }: OptionRo
       style={({ pressed }) => [styles.option, pressed && styles.pressed]}
       testID={testID}>
       <Row gap={spacing.md}>
-        <AppText variant="h3">{emoji}</AppText>
+        <Emoji style={styles.emojiBig}>{emoji}</Emoji>
         <AppText variant="body" weight={selected ? 'semibold' : 'regular'} style={styles.flex}>
           {label}
         </AppText>
@@ -178,6 +178,8 @@ const useStyles = makeStyles(colors => ({
     paddingHorizontal: spacing.lg,
   },
   pressed: { opacity: 0.7 },
+  emoji: { fontSize: 16, lineHeight: 22, color: colors.text },
+  emojiBig: { fontSize: 21, lineHeight: 28, color: colors.text },
   root: { flex: 1, backgroundColor: colors.background },
   header: { paddingHorizontal: spacing.xl, minHeight: 64 },
   search: { paddingHorizontal: spacing.xl, paddingBottom: spacing.sm },

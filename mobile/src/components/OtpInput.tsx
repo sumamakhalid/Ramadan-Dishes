@@ -45,7 +45,10 @@ export const OtpInput = forwardRef<OtpInputHandle, OtpInputProps>(function OtpIn
 
   return (
     <View>
-      <Pressable onPress={() => inputRef.current?.focus()} accessible={false} style={styles.row}>
+      <Pressable
+        onPress={() => inputRef.current?.focus()}
+        accessible={false} // Digits read from left to right in Urdu too.
+        style={[styles.row, { flexDirection: 'row' }]}>
         {Array.from({ length }).map((_, i) => {
           const isActive = focused && i === activeIndex;
           return (
@@ -94,7 +97,7 @@ export const OtpInput = forwardRef<OtpInputHandle, OtpInputProps>(function OtpIn
 });
 
 const useStyles = makeStyles(colors => ({
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  row: { justifyContent: 'space-between', gap: spacing.sm },
   box: {
     flex: 1,
     aspectRatio: 0.85,

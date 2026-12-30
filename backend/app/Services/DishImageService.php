@@ -57,6 +57,17 @@ class DishImageService
         return $largePath;
     }
 
+    /** Stores a picture that ships with the code. */
+    public function storeFile(string $file, string $name, string $directory = self::DIRECTORY): string
+    {
+        $staged = $directory.'/tmp-'.$name.'.jpg';
+        Storage::disk($this->disk)->put($staged, file_get_contents($file));
+        $path = $this->store($staged, $name, $directory);
+        Storage::disk($this->disk)->delete($staged);
+
+        return $path;
+    }
+
     public function delete(?string $path): void
     {
         if ($path) {
@@ -113,12 +124,8 @@ class DishImageService
         $tmp = tempnam(sys_get_temp_dir(), 'dish');
         imagejpeg($canvas, $tmp, 85);
 
-        $staged = $directory.'/tmp-'.$slug.'.jpg';
-        Storage::disk($this->disk)->put($staged, file_get_contents($tmp));
+        $path = $this->storeFile($tmp, $slug, $directory);
         unlink($tmp);
-
-        $path = $this->store($staged, $slug, $directory);
-        Storage::disk($this->disk)->delete($staged);
 
         return $path;
     }

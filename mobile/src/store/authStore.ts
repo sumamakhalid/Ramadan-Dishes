@@ -1,25 +1,23 @@
 import { create } from 'zustand';
 import { configureAuth } from '@/api/client';
 import { authApi, profileApi } from '@/api/endpoints';
-import { ApiError } from '@/api/errors';
 import { queryClient } from '@/api/queryClient';
+import i18n from '@/i18n';
 import { whenAnswersChange } from '@/store/answerOwner';
 import { continueAnswers, forgetAnswers, loadAnswers, sendAnswers, startAnswers } from '@/store/answers';
-import { useSetupStore, wasAsked } from '@/store/setupStore';
+import { toast } from '@/store/toastStore';
 import type { AuthPayload, LoginInput, RegisterInput, SavedAnswers, User } from '@/types/api';
 import { StorageKeys, storage } from '@/utils/storage';
 import { signOutOfGoogle } from '@/utils/googleAuth';
 import { tokenStorage } from '@/utils/tokenStorage';
 
+/** 'guest' is the normal state without an account; 'unauthenticated' only while the login screens are open. */
 export type AuthStatus = 'loading' | 'authenticated' | 'guest' | 'unauthenticated';
 
 interface AuthState {
   status: AuthStatus;
   user: User | null;
   token: string | null;
-  isGuest: boolean;
-  /** Set when a 401 signed the user out, so Login can explain why. */
-  sessionExpired: boolean;
 
   bootstrap: () => Promise<void>;
   login: (input: LoginInput) => Promise<User>;
@@ -28,9 +26,10 @@ interface AuthState {
   logout: () => Promise<void>;
   /** Deletes the account on the server, then signs out locally. Throws if the server call fails. */
   deleteAccount: () => Promise<void>;
-  continueAsGuest: () => Promise<void>;
+  /** Back from the login screens to the app, without an account. */
+  continueAsGuest: () => void;
   /** Guest wants to log in or sign up: show the auth screens. */
-  leaveGuestMode: () => Promise<void>;
+  leaveGuestMode: () => void;
   setUser: (user: User) => void;
   /** Called by the API client when a token is rejected. */
   handleUnauthorized: () => void;
@@ -40,36 +39,33 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   status: 'loading',
   user: null,
   token: null,
-  isGuest: false,
-  sessionExpired: false,
 
   bootstrap: async () => {
     const token = await tokenStorage.get();
 
     if (!token) {
       await loadAnswers(null);
-      const guest = (await storage.getString(StorageKeys.guestMode)) === '1';
-      set({ status: guest ? 'guest' : 'unauthenticated', isGuest: guest });
+      set({ status: 'guest' });
       return;
     }
 
     set({ token });
 
+    // The server can take a minute to wake up, so open with the last known profile and check it meanwhile.
+    const cached = await storage.getJSON<User>(StorageKeys.cachedUser);
+    if (cached) {
+      await loadAnswers(cached.id);
+      set({ status: 'authenticated', user: cached });
+      refreshUser(token);
+      return;
+    }
+
     try {
       const user = await profileApi.getMe();
       await applySession(user, token);
-    } catch (error) {
-      if (error instanceof ApiError && error.isNetworkError) {
-        // Offline at launch: trust the stored token and the last known profile.
-        const cached = await storage.getJSON<User>(StorageKeys.cachedUser);
-        if (cached) {
-          await loadAnswers(cached.id);
-          set({ status: 'authenticated', user: cached, isGuest: false });
-          return;
-        }
-      }
+    } catch {
       await clearSession();
-      set({ status: 'unauthenticated' });
+      set({ status: 'guest' });
     }
   },
 
@@ -93,9 +89,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
     await signOutOfGoogle();
     await clearSession();
+    set({ status: 'guest' });
     // A full reset: nothing cached from this account should survive into the next session.
-    queryClient.clear();
-    set({ status: 'unauthenticated' });
+    queryClient.resetQueries();
   },
 
   deleteAccount: async () => {
@@ -103,23 +99,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     await forgetAnswers();
     await signOutOfGoogle();
     await clearSession();
-    queryClient.clear();
-    set({ status: 'unauthenticated' });
+    set({ status: 'guest' });
+    queryClient.resetQueries();
   },
 
-  continueAsGuest: async () => {
-    await storage.setString(StorageKeys.guestMode, '1');
-    // Someone who went to login without answering, but has no account after all.
-    if (!(await wasAsked())) {
-      useSetupStore.getState().start();
-    }
-    set({ status: 'guest', isGuest: true, user: null, token: null, sessionExpired: false });
-  },
+  continueAsGuest: () => set({ status: 'guest' }),
 
-  leaveGuestMode: async () => {
-    await storage.remove(StorageKeys.guestMode);
-    set({ status: 'unauthenticated', isGuest: false });
-  },
+  leaveGuestMode: () => set({ status: 'unauthenticated' }),
 
   setUser: user => {
     set({ user });
@@ -130,7 +116,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (get().status !== 'authenticated') {
       return;
     }
-    clearSession().then(() => set({ status: 'unauthenticated', sessionExpired: true }));
+    // The recipes stay open; logging in again is up to them.
+    clearSession().then(() => {
+      set({ status: 'guest' });
+      toast.info(i18n.t('auth.sessionExpired'));
+    });
   },
 }));
 
@@ -146,23 +136,35 @@ async function applySession(
   prepareAnswers = loadAnswers as (userId: number, fromAccount?: SavedAnswers | null) => Promise<void>,
 ) {
   await tokenStorage.set(token);
-  await storage.remove(StorageKeys.guestMode);
   await storage.setJSON(StorageKeys.cachedUser, user);
   // Before the session starts, so Home doesn't flash by before the questions.
   await prepareAnswers(user.id, user.answers);
 
-  useAuthStore.setState({ status: 'authenticated', user, token, isGuest: false, sessionExpired: false });
+  useAuthStore.setState({ status: 'authenticated', user, token });
   sendAnswers();
   // Anything cached as a guest (is_favorite flags, etc.) must be refetched.
   queryClient.invalidateQueries();
 }
 
+/** Updates the profile and answers shown since launch. A rejected token is handled by the API client. */
+async function refreshUser(token: string) {
+  try {
+    const user = await profileApi.getMe();
+    if (useAuthStore.getState().token === token) {
+      useAuthStore.getState().setUser(user);
+      await loadAnswers(user.id, user.answers);
+      sendAnswers();
+    }
+  } catch {
+    // Offline or still waking up: the last known profile stays.
+  }
+}
+
 async function clearSession() {
   await tokenStorage.clear();
   await storage.remove(StorageKeys.cachedUser);
-  await storage.remove(StorageKeys.guestMode);
   await loadAnswers(null);
-  useAuthStore.setState({ user: null, token: null, isGuest: false });
+  useAuthStore.setState({ user: null, token: null });
   // Drop user-specific data (favorites); public content can stay cached.
   queryClient.removeQueries({ queryKey: ['favorites'] });
   queryClient.removeQueries({ queryKey: ['favoriteIds'] });

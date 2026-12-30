@@ -2,24 +2,6 @@
   "app": {
     "name": "Ramadan Dishes"
   },
-  "onboarding": {
-    "skip": "Skip",
-    "start": "Get started",
-    "progress": "Screen {{current}} of {{total}}",
-    "welcome": {
-      "title": "Welcome to Ramadan Dishes",
-      "text": "Your kitchen companion, from \"what should I cook?\" to a meal on the table."
-    },
-    "world": {
-      "title": "Cook food from around the world",
-      "text": "From Pakistani favourites to dishes from other countries, with ingredients and clear steps."
-    },
-    "assistant": {
-      "title": "Meet your AI cooking assistant",
-      "text": "Ask what to make with the food you have, what to use instead, or how to cook it.",
-      "chat": ["What can I cook tonight?", "What do you have?", "Chicken, rice and yogurt", "Try a biryani!"]
-    }
-  },
   "preparing": {
     "title": "Making your dishes",
     "text": "Our AI is writing recipes and drawing pictures that fit your answers. This takes a minute or two.",
@@ -53,8 +35,7 @@
       "spicy": "Spicy",
       "mild": "Mild"
     },
-    "chooseAll": "Choose something in every section to continue",
-    "haveAccount": "I already have an account"
+    "chooseAll": "Choose something in every section to continue"
   },
   "aboutYou": {
     "title": "About you",
@@ -144,7 +125,8 @@
     "dishes_other": "{{count}} dishes",
     "vegetarian": "Veg",
     "optional": "optional",
-    "or": "or"
+    "or": "or",
+    "skip": "Skip"
   },
   "difficulty": {
     "easy": "Easy",
@@ -307,7 +289,8 @@
     "deleteTitle": "Delete this recipe?",
     "deleteMessage": "It will be gone for good.",
     "deleted": "Recipe deleted",
-    "aiTitle": "Recipe and picture made by AI, not tested"
+    "aiTitle": "Recipe and picture made by AI, not tested",
+    "source": "Recipe source: {{name}}"
   },
   "cookingMode": {
     "title": "Cooking mode",
@@ -434,7 +417,7 @@
       "dark": "Dark"
     },
     "shareApp": "Share app",
-    "shareMessage": "I use Ramadan Dishes to decide what to cook every day. Try it!",
+    "shareMessage": "I use Ramadan Dishes to decide what to cook for sehri and iftar. Try it!",
     "rateUs": "Rate us",
     "logout": "Log out",
     "guestTitle": "You're browsing as a guest",
@@ -448,7 +431,7 @@
     "notifications": "Notifications",
     "notificationsHint": "Coming soon",
     "about": "About",
-    "aboutText": "Ramadan Dishes helps you decide what to cook every day — random Pakistani dishes, easy recipes, and dishes you can make with what you have at home.",
+    "aboutText": "Ramadan Dishes helps your family decide what to cook for sehri and iftar, with easy recipes and dishes you can make with what you have at home.",
     "rateUnavailable": "Rating isn't available yet.",
     "logoutTitle": "Log out?",
     "logoutMessage": "You can log back in any time.",
@@ -462,7 +445,11 @@
     "deleteAccountTitle": "Delete your account?",
     "deleteAccountMessage": "This permanently deletes your account, profile photo and favorites. It can't be undone.",
     "deleteAccountConfirm": "Delete",
-    "accountDeleted": "Your account has been deleted."
+    "accountDeleted": "Your account has been deleted.",
+    "language": "Language",
+    "languageName": "English",
+    "chooseLanguage": "Choose language",
+    "languageSaved": "Language changed"
   },
   "empty": {
     "generic": "Nothing here yet",
@@ -480,7 +467,8 @@
     "googleFailed": "Google sign-in failed. Please try again.",
     "googleNotConfigured": "Google sign-in isn't set up yet. Use email and password for now.",
     "playServices": "Google Play services is not available on this device.",
-    "boundaryMessage": "Please try again. If it keeps happening, restart the app."
+    "boundaryMessage": "Please try again. If it keeps happening, restart the app.",
+    "offlineTitle": "No internet connection"
   },
   "splash": {
     "loading": "Getting the kitchen ready…"
@@ -500,5 +488,31 @@
   },
   "cuisineDishes": {
     "empty": "No dishes from here yet."
+  },
+  "ramadan": {
+    "sehri": "Sehri",
+    "iftar": "Iftar",
+    "today": {
+      "sehri": "Today's sehri dish",
+      "iftar": "Today's iftar dish"
+    },
+    "all": {
+      "sehri": "All sehri dishes",
+      "iftar": "All iftar dishes"
+    },
+    "types": {
+      "snack": "Snacks",
+      "main": "Main dish",
+      "drink": "Drinks",
+      "sweet": "Sweets"
+    },
+    "empty": "No dishes here yet",
+    "emptyType": "No dishes of this kind yet"
+  },
+  "suggest": {
+    "title": "Suggest a dish",
+    "cook": "Cook this",
+    "another": "Show another",
+    "time": "Ready in {{time}}"
   }
 }

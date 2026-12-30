@@ -92,6 +92,9 @@ export interface UpdateProfileInput {
 // ---- Content ----
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
+/** The two Ramadan meals. */
+export type Meal = 'sehri' | 'iftar';
+export type IftarType = 'snack' | 'main' | 'drink' | 'sweet';
 export type SpiceLevel = 0 | 1 | 2 | 3;
 export type IngredientGroupKey = 'basics' | 'protein' | 'vegetables' | 'grains_dairy' | 'spices' | 'other';
 
@@ -114,6 +117,11 @@ export interface DishListItem {
   difficulty: Difficulty;
   spice_level: SpiceLevel;
   is_vegetarian: boolean;
+  servings?: number;
+  cook_time?: number;
+  meals?: Meal[];
+  /** Only for iftar dishes. */
+  iftar_type?: IftarType | null;
   /** Written by the AI, so nobody has tested it. */
   is_ai?: boolean;
   /** Missing from older cached data. */
@@ -173,6 +181,8 @@ export interface DishDetail {
   cuisine?: string | null;
   /** Saved by this person from Ask the Chef; nobody else sees it. */
   is_mine?: boolean;
+  /** Where the recipe comes from. */
+  source?: { name: string | null; url: string | null } | null;
   view_count: number;
   is_favorite: boolean;
   categories: Pick<Category, 'id' | 'slug' | 'name'>[];
@@ -256,6 +266,12 @@ export interface AssistantAnswer {
   save_token?: string | null;
   /** Questions left today. */
   remaining: number;
+}
+
+/** Switches the admin can change without a new app version. */
+export interface AppSettings {
+  /** Whether Home shows Sehri and Iftar. */
+  ramadan_tabs: boolean;
 }
 
 export interface FavoriteToggleResult {

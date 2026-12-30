@@ -15,8 +15,8 @@ import { IngredientResultsScreen } from '@/screens/ingredients/IngredientResults
 import { EditDetailsScreen, GiveDetailsScreen } from '@/screens/details/DetailsScreens';
 import { ChooseInterestsScreen, EditInterestsScreen } from '@/screens/interests/InterestsScreens';
 import { CookingModeScreen } from '@/screens/recipe/CookingModeScreen';
-import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { RandomDishScreen } from '@/screens/recipe/RandomDishScreen';
+import { SuggestDishScreen } from '@/screens/recipe/SuggestDishScreen';
 import { RecipeDetailScreen } from '@/screens/recipe/RecipeDetailScreen';
 import { EditProfileScreen } from '@/screens/profile/EditProfileScreen';
 import { SearchScreen } from '@/screens/search/SearchScreen';
@@ -32,7 +32,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 /**
  * Screens are chosen by auth status. Changing status (login, logout, a 401)
- * swaps the whole group, so a rejected token lands on Login automatically.
+ * swaps the whole group. Without an account, the app itself is shown.
  */
 export function RootNavigator() {
   const { t } = useTranslation();
@@ -40,9 +40,8 @@ export function RootNavigator() {
   const screenOptions = useStackScreenOptions();
   // SplashScreen sets this after it has been on screen for its minimum time.
   const splashDone = useBootStore(s => s.splashDone);
-  const onboardingDone = useBootStore(s => s.onboardingDone);
-  // Two questions after the intro screens, before login, and one after creating an account.
-  const setupStep = useSetupStore(s => s.step);
+  // Only people with an account are asked questions; everyone else goes straight to Home.
+  const setupStep = useSetupStore(s => (status === 'authenticated' ? s.step : null));
 
   // Android can recreate the activity (e.g. after Back closed it) while JS keeps
   // running; bootsplash then shows the native splash again but our JS splash is
@@ -57,8 +56,6 @@ export function RootNavigator() {
     <Stack.Navigator screenOptions={screenOptions}>
       {status === 'loading' || !splashDone ? (
         <Stack.Screen name="Splash" component={SplashScreen} options={{ headerShown: false }} />
-      ) : !onboardingDone ? (
-        <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ headerShown: false }} />
       ) : setupStep === 'interests' ? (
         <Stack.Screen name="ChooseInterests" component={ChooseInterestsScreen} options={{ headerShown: false }} />
       ) : setupStep === 'aboutYou' ? (
@@ -74,7 +71,7 @@ export function RootNavigator() {
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
         </Stack.Group>
-      ) : status === 'authenticated' && setupStep === 'details' ? (
+      ) : setupStep === 'details' ? (
         <Stack.Screen name="GiveDetails" component={GiveDetailsScreen} options={{ headerShown: false }} />
       ) : (
         <Stack.Group>
@@ -87,6 +84,7 @@ export function RootNavigator() {
           {/* Draws its own header, in the country's colour. */}
           <Stack.Screen name="CuisineDishes" component={CuisineDishesScreen} options={{ headerShown: false }} />
           <Stack.Screen name="RandomDish" component={RandomDishScreen} options={{ title: t('randomDish.title') }} />
+          <Stack.Screen name="SuggestDish" component={SuggestDishScreen} options={{ title: t('suggest.title') }} />
           {/* Recipe detail and cooking mode draw their own headers. */}
           <Stack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ headerShown: false }} />
           <Stack.Screen

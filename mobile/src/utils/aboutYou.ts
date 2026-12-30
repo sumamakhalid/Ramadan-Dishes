@@ -1,4 +1,4 @@
-import { nationalityOptions } from './nationalities';
+import { isNationality } from './nationalities';
 
 /** The ids are saved on the phone, so don't rename them. Labels are in en.json under aboutYou. */
 export const REGIONS = [
@@ -50,7 +50,7 @@ export function cleanAboutYou(value: unknown): AboutYou {
   const saved = (value && typeof value === 'object' ? value : {}) as Partial<AboutYou>;
   return {
     region: has(REGIONS, saved.region) ? saved.region : undefined,
-    nationality: has(nationalityOptions, saved.nationality) ? saved.nationality : undefined,
+    nationality: isNationality(saved.nationality) ? saved.nationality : undefined,
     foods: Array.isArray(saved.foods) ? [...new Set(saved.foods.filter(id => has(FOODS, id)))] : [],
     diet: has(DIETS, saved.diet) ? saved.diet : undefined,
   };

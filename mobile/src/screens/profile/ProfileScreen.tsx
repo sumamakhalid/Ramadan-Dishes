@@ -6,6 +6,7 @@ import {
   Bell,
   ChefHat,
   Globe,
+  Languages,
   IdCard,
   ChevronRight,
   Info,
@@ -21,7 +22,17 @@ import {
   Trash2,
 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, Avatar, BottomSheet, Button, Icon, Row, StatusBarIcons, ThemeSheet } from '@/components';
+import {
+  AppText,
+  Avatar,
+  BottomSheet,
+  Button,
+  Icon,
+  LanguageSheet,
+  Row,
+  StatusBarIcons,
+  ThemeSheet,
+} from '@/components';
 import { toApiError } from '@/api/errors';
 import { PRIVACY_URL, RATE_APP_URL } from '@/config/env';
 import type { AppTabScreenProps } from '@/navigation/types';
@@ -43,10 +54,11 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
   const setNotifications = useSettingsStore(s => s.setNotifications);
   const [themeOpen, setThemeOpen] = useState(false);
   const themeMode = useSettingsStore(s => s.themeMode);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
-  const leaveGuest = async (screen?: 'SignUp') => {
-    await useAuthStore.getState().leaveGuestMode();
+  const leaveGuest = (screen?: 'SignUp') => {
+    useAuthStore.getState().leaveGuestMode();
     if (screen) {
       setTimeout(() => navigation.navigate(screen), 50);
     }
@@ -94,7 +106,9 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
       <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
         <StatusBarIcons on={colors.onSun} />
         <View style={styles.headerPlate} />
-        <Avatar uri={loggedIn ? user?.avatar_url : null} name={loggedIn ? user?.name : null} size={88} />
+        <View style={styles.avatar}>
+          <Avatar uri={loggedIn ? user?.avatar_url : null} name={loggedIn ? user?.name : null} size={88} />
+        </View>
         <AppText variant="h1" style={styles.name} numberOfLines={2}>
           {loggedIn ? user?.name : t('profile.guest')}
         </AppText>
@@ -174,6 +188,13 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
             testID="profile-about-you"
           />
           <Item
+            icon={Languages}
+            label={t('profile.language')}
+            value={t('profile.languageName')}
+            onPress={() => setLanguageOpen(true)}
+            testID="profile-language"
+          />
+          <Item
             icon={themeMode === 'dark' ? Moon : themeMode === 'light' ? Sun : Smartphone}
             label={t('profile.appearance')}
             value={t(`profile.theme.${themeMode}`)}
@@ -221,6 +242,7 @@ export function ProfileScreen({ navigation }: AppTabScreenProps<'Profile'>) {
         </AppText>
       </View>
 
+      <LanguageSheet visible={languageOpen} onClose={() => setLanguageOpen(false)} />
       <ThemeSheet visible={themeOpen} onClose={() => setThemeOpen(false)} />
       <BottomSheet visible={aboutOpen} onClose={() => setAboutOpen(false)} title={t('app.name')}>
         <AppText variant="body" color="textSecondary" align="center">
@@ -281,7 +303,7 @@ function Item({ icon, label, value, hint, onPress, right, danger, testID }: Item
             {value}
           </AppText>
         ) : null}
-        {right ?? (onPress && !danger ? <Icon icon={ChevronRight} size={18} color={colors.muted} /> : null)}
+        {right ?? (onPress && !danger ? <Icon icon={ChevronRight} directional size={18} color={colors.muted} /> : null)}
       </Row>
     </Pressable>
   );
@@ -308,6 +330,7 @@ const useStyles = makeStyles(colors => ({
     borderRadius: 105,
     backgroundColor: '#F7B32B',
   },
+  avatar: { alignSelf: 'flex-start' },
   name: { marginTop: spacing.lg, color: colors.onSun },
   email: { marginTop: spacing.xs, color: colors.onSun },
   badge: {

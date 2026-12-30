@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Button, Chip, Row, ScreenContainer } from '@/components';
 import { useAboutYouStore } from '@/store/aboutYouStore';
+import { useLanguageStore } from '@/store/languageStore';
 import { makeStyles, radius, spacing } from '@/theme';
 import { AboutYou, allAnswered, DIETS, FOODS, REGIONS } from '@/utils/aboutYou';
 import { nationalityOptions } from '@/utils/nationalities';
@@ -21,6 +22,8 @@ export function AboutYouForm({ submitLabel, onSaved, firstTime = false }: AboutY
   const save = useAboutYouStore(s => s.save);
   const [answers, setAnswers] = useState<AboutYou>(() => useAboutYouStore.getState().answers);
   const update = (change: Partial<AboutYou>) => setAnswers(now => ({ ...now, ...change }));
+  const language = useLanguageStore(s => s.language);
+  const nationalities = useMemo(() => nationalityOptions(language), [language]);
   const regions = useMemo(
     () => REGIONS.map(({ id, emoji }) => ({ id, emoji, label: t(`aboutYou.regions.${id}`) })),
     [t],
@@ -77,7 +80,7 @@ export function AboutYouForm({ submitLabel, onSaved, firstTime = false }: AboutY
         <OptionPicker
           label={t('aboutYou.nationality')}
           placeholder={t('aboutYou.chooseNationality')}
-          options={nationalityOptions}
+          options={nationalities}
           value={answers.nationality}
           onChange={nationality => update({ nationality })}
           required={firstTime}

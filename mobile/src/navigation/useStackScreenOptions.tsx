@@ -1,12 +1,14 @@
 import React, { useMemo } from 'react';
 import type { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { AppText } from '@/components';
+import { useLanguageStore } from '@/store/languageStore';
 import { useColors } from '@/theme';
 import { HeaderBackButton } from './HeaderBackButton';
 
 /** Shared native header: our own title (correct font + line height) and back button. */
 export function useStackScreenOptions(): NativeStackNavigationOptions {
   const colors = useColors();
+  const isRTL = useLanguageStore(s => s.isRTL);
 
   return useMemo<NativeStackNavigationOptions>(
     () => ({
@@ -20,10 +22,12 @@ export function useStackScreenOptions(): NativeStackNavigationOptions {
           {children}
         </AppText>
       ),
-      headerLeft: () => <HeaderBackButton />,
+      // Native headers don't know the app's direction, so in Urdu the button moves to the right.
+      headerLeft: isRTL ? () => null : () => <HeaderBackButton />,
+      headerRight: isRTL ? () => <HeaderBackButton /> : undefined,
       contentStyle: { backgroundColor: colors.background },
-      animation: 'slide_from_right',
+      animation: isRTL ? 'slide_from_left' : 'slide_from_right',
     }),
-    [colors],
+    [colors, isRTL],
   );
 }

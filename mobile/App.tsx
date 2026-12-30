@@ -6,16 +6,18 @@ import DeviceInfo from 'react-native-device-info';
 import { I18nextProvider } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CACHE_MAX_AGE, queryClient, queryPersister, shouldPersistQuery } from '@/api/queryClient';
-import i18n from '@/i18n';
+import i18n, { setI18nLanguage } from '@/i18n';
+import { trackEvent } from '@/api/endpoints/events';
 import { ErrorBoundary, LoginPromptSheet, OfflineBanner, ToastHost } from '@/components';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { navigationRef } from '@/navigation/navigationRef';
 import { useAuthStore } from '@/store/authStore';
-import { useBootStore } from '@/store/bootStore';
 import { useGuestHistoryStore } from '@/store/guestHistoryStore';
 import { useKitchenStore } from '@/store/kitchenStore';
+import { useLanguageStore } from '@/store/languageStore';
 import { useRecentSearchesStore } from '@/store/recentSearchesStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { useSuggestionHistoryStore } from '@/store/suggestionHistoryStore';
 import { makeStyles, useColors, useIsDark } from '@/theme';
 
 export default function App() {
@@ -42,15 +44,18 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
+      // First, so nothing is drawn or loaded in the wrong language.
+      setI18nLanguage(await useLanguageStore.getState().hydrate());
       await useGuestHistoryStore.getState().hydrate();
       await useKitchenStore.getState().hydrate();
       await useRecentSearchesStore.getState().hydrate();
       await useSettingsStore.getState().hydrate();
-      await useBootStore.getState().hydrate();
+      await useSuggestionHistoryStore.getState().hydrate();
       setReady(true);
 
-      // Token check + GET /me (and loading this person's answers) runs behind the Splash screen.
+      // Reading the saved token, profile and answers runs behind the Splash screen.
       useAuthStore.getState().bootstrap();
+      trackEvent('app_open');
     })();
   }, []);
 

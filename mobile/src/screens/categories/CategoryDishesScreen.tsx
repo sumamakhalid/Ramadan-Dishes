@@ -60,7 +60,7 @@ export function CategoryDishesScreen({ navigation, route }: RootStackScreenProps
       data={dishes}
       numColumns={2}
       keyExtractor={item => String(item.id)}
-      columnWrapperStyle={[styles.column, { flexDirection: 'row' }]}
+      columnWrapperStyle={styles.column}
       contentContainerStyle={styles.content}
       ListHeaderComponent={header}
       ListEmptyComponent={empty}
@@ -91,6 +91,6 @@ const useStyles = makeStyles(colors => ({
   content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxxl, flexGrow: 1 },
   header: { paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.md },
   filters: { marginTop: spacing.xs },
-  column: { justifyContent: 'space-between', marginBottom: spacing.xxl },
+  column: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.xxl },
   card: { width: '48%' },
 }));

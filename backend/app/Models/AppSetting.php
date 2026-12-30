@@ -13,7 +13,7 @@ class AppSetting extends Model
     public const RAMADAN_TABS = 'ramadan_tabs';
 
     /** Used until the admin saves something else. */
-    public const DEFAULTS = [self::RAMADAN_TABS => false];
+    public const DEFAULTS = [self::RAMADAN_TABS => true];
 
     protected $primaryKey = 'key';
 

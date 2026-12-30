@@ -19,7 +19,7 @@ export function ErrorState({ error, message, onRetry }: ErrorStateProps) {
   return (
     <EmptyState
       icon={isOffline ? WifiOff : CloudAlert}
-      title={t('errors.title')}
+      title={t(isOffline ? 'errors.offlineTitle' : 'errors.title')}
       message={text}
       actionLabel={onRetry ? t('common.retry') : undefined}
       onAction={onRetry}

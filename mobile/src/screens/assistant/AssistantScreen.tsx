@@ -25,7 +25,7 @@ export function AssistantScreen({ navigation }: RootStackScreenProps<'Assistant'
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const { font } = useTypography();
+  const { font, isRTL } = useTypography();
   const insets = useSafeAreaInsets();
   const keyboardOffset = useKeyboardOffset(true);
   const loggedIn = useAuthStore(s => s.status === 'authenticated');
@@ -104,6 +104,7 @@ export function AssistantScreen({ navigation }: RootStackScreenProps<'Assistant'
   const remaining = turns[turns.length - 1]?.answer?.remaining;
   const canSend = !!text.trim() && !isPending;
   const base = font(15);
+  const direction = { textAlign: isRTL ? 'right' : 'left', writingDirection: isRTL ? 'rtl' : 'ltr' } as const;
 
   return (
     <KeyboardAvoidingView
@@ -189,7 +190,7 @@ export function AssistantScreen({ navigation }: RootStackScreenProps<'Assistant'
             maxFontSizeMultiplier={MAX_FONT_SCALE}
             maxLength={MAX_LENGTH}
             multiline
-            style={[styles.input, { fontFamily: base.fontFamily, fontSize: base.fontSize }]}
+            style={[styles.input, { fontFamily: base.fontFamily, fontSize: base.fontSize }, direction]}
             testID="assistant-input"
           />
           <Pressable

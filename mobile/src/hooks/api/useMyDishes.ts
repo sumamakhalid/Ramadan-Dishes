@@ -7,14 +7,14 @@ import type { DishListItem } from '@/types/api';
 /** Recipes this person saved from Ask the Chef. */
 export function useMyDishes() {
   const loggedIn = useAuthStore(s => s.status === 'authenticated');
-  return useQuery({ queryKey: queryKeys.myDishes, queryFn: myDishesApi.getMyDishes, enabled: loggedIn });
+  return useQuery({ queryKey: queryKeys.myDishes(), queryFn: myDishesApi.getMyDishes, enabled: loggedIn });
 }
 
 /** They are favorites too, so both lists change. */
 function useRefreshLists() {
   const queryClient = useQueryClient();
   return () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.myDishes });
+    queryClient.invalidateQueries({ queryKey: queryKeys.myDishes() });
     queryClient.invalidateQueries({ queryKey: queryKeys.favorites() });
     queryClient.invalidateQueries({ queryKey: queryKeys.favoriteIds });
   };
@@ -31,7 +31,7 @@ export function useDeleteMyDish() {
   return useMutation({
     mutationFn: myDishesApi.deleteMyDish,
     onSuccess: (_, dishId) => {
-      queryClient.setQueryData<DishListItem[]>(queryKeys.myDishes, old => old?.filter(({ id }) => id !== dishId));
+      queryClient.setQueryData<DishListItem[]>(queryKeys.myDishes(), old => old?.filter(({ id }) => id !== dishId));
       refresh();
     },
   });

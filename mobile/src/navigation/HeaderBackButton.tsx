@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components';
 import { HIT_SLOP, useColors } from '@/theme';
 
-/** Back arrow for the stack header. */
+/** Back arrow for the stack header. Points to the right in Urdu. */
 export function HeaderBackButton({ tint: tintProp }: { tint?: string }) {
   const colors = useColors();
   const tint = tintProp ?? colors.text;
@@ -24,7 +24,7 @@ export function HeaderBackButton({ tint: tintProp }: { tint?: string }) {
       accessibilityRole="button"
       accessibilityLabel={t('common.back')}
       style={styles.button}>
-      <Icon icon={ArrowLeft} color={tint} size={24} />
+      <Icon icon={ArrowLeft} directional color={tint} size={24} />
     </Pressable>
   );
 }

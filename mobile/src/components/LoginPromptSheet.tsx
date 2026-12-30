@@ -19,10 +19,10 @@ export function LoginPromptSheet() {
   const visible = useLoginPromptStore(s => s.visible);
   const close = useLoginPromptStore(s => s.close);
 
-  const goToAuth = async (screen: 'Login' | 'SignUp') => {
+  const goToAuth = (screen: 'Login' | 'SignUp') => {
     close();
     // Leaving guest mode swaps the navigator to the auth screens (Login first).
-    await useAuthStore.getState().leaveGuestMode();
+    useAuthStore.getState().leaveGuestMode();
     if (screen === 'SignUp') {
       setTimeout(() => navigationRef.isReady() && navigationRef.navigate('SignUp'), 50);
     }

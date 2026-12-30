@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useInterestsStore } from '@/store/interestsStore';
-import { spacing } from '@/theme';
+import { makeStyles, spacing } from '@/theme';
 import type { CatalogueDish } from '@/types/api';
 import { groupByCuisine } from '@/utils/groupByCuisine';
 import { CuisineTile } from './CuisineTile';
@@ -14,6 +14,7 @@ interface CuisineGridProps {
 
 /** Two-column grid of countries, the ones this person likes first. */
 export function CuisineGrid({ dishes, onPick }: CuisineGridProps) {
+  const styles = useStyles();
   const groups = groupByCuisine(
     dishes,
     useInterestsStore(s => s.interests),
@@ -33,8 +34,8 @@ export function CuisineGrid({ dishes, onPick }: CuisineGridProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md },
   half: { width: '48.3%' },
   full: { width: '100%' },
-});
+}));

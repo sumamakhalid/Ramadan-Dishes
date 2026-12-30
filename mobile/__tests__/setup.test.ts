@@ -44,7 +44,7 @@ function goThrough() {
   return seen;
 }
 
-describe('questions after the intro screens', () => {
+describe('questions answered before there is an account', () => {
   beforeEach(() => useSetupStore.getState().start());
 
   it('are interests and about you, once', async () => {
@@ -187,7 +187,6 @@ describe('answers in the account', () => {
 
   it('come back on a new phone, without answering anything first', async () => {
     useSetupStore.getState().start();
-    useSetupStore.getState().skipToLogin();
     await continueAnswers(1, account);
 
     expect(step()).toBeNull();
@@ -211,7 +210,6 @@ describe('answers in the account', () => {
 
   it('are asked from someone who logs in and has none', async () => {
     useSetupStore.getState().start();
-    useSetupStore.getState().skipToLogin();
     await continueAnswers(1, null);
     expect(step()).toBe('interests');
   });

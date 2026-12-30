@@ -62,7 +62,7 @@ export function DetailsForm({ submitLabel, onSaved, firstTime = false }: Details
         {firstTime ? (
           <>
             <Row justify="flex-end" style={styles.top}>
-              <TextLink label={t('onboarding.skip')} onPress={() => submit(NO_DETAILS)} testID="details-skip" />
+              <TextLink label={t('common.skip')} onPress={() => submit(NO_DETAILS)} testID="details-skip" />
             </Row>
             <AppText variant="h1" accessibilityRole="header">
               {t('details.question')}

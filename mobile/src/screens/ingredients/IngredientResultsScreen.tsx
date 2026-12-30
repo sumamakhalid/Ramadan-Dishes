@@ -1,8 +1,20 @@
 import React, { useMemo, useState } from 'react';
-import { RefreshControl, ScrollView, SectionList, View } from 'react-native';
+import { RefreshControl, SectionList, View } from 'react-native';
 import { Dices, Globe, ShoppingBasket } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, Button, Chip, DishCard, EmptyState, ErrorState, LoadingSkeleton, Row, TextLink } from '@/components';
+import {
+  AppText,
+  Button,
+  Chip,
+  DishCard,
+  EmptyState,
+  ErrorState,
+  LoadingSkeleton,
+  Row,
+  SideScroll,
+  TextLink,
+  useDirection,
+} from '@/components';
 import { useIngredients, useMatchDishes } from '@/hooks/api';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { myCuisines } from '@/store/interestsStore';
@@ -63,14 +75,11 @@ export function IngredientResultsScreen({ navigation, route }: RootStackScreenPr
         </AppText>
         <TextLink label={t('ingredientResults.edit')} onPress={edit} testID="edit-ingredients" />
       </Row>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.chips, { flexDirection: 'row' }]}>
+      <SideScroll contentContainerStyle={styles.chips}>
         {selected.map(i => (
           <Chip key={i.id} label={i.name} leading={i.icon ?? undefined} size="sm" tone="success" />
         ))}
-      </ScrollView>
+      </SideScroll>
       {mine ? (
         <Row style={styles.filter}>
           <Chip
@@ -160,6 +169,7 @@ export function IngredientResultsScreen({ navigation, route }: RootStackScreenPr
 
 /** Match bar plus either a green "have all" note or the orange missing list. */
 function MatchFooter({ dish, complete }: { dish: MatchedDish; complete: boolean }) {
+  const { isRTL } = useDirection();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -169,7 +179,7 @@ function MatchFooter({ dish, complete }: { dish: MatchedDish; complete: boolean 
     <View style={styles.footer}>
       <Row gap={spacing.sm}>
         <View style={styles.track}>
-          <View style={[styles.fill, { width: `${dish.match_percentage}%`, backgroundColor: color }, styles.fillLtr]} />
+          <View style={[styles.fill, { width: `${dish.match_percentage}%`, backgroundColor: color }]} />
         </View>
         <AppText variant="caption" color="muted">
           {t('ingredientResults.match', { percent: dish.match_percentage })}
@@ -182,7 +192,7 @@ function MatchFooter({ dish, complete }: { dish: MatchedDish; complete: boolean 
       ) : (
         <AppText variant="caption" weight="semibold" color="primary" numberOfLines={2}>
           {t('ingredientResults.missing', {
-            items: dish.missing_ingredients.map(m => m.name).join(', '),
+            items: dish.missing_ingredients.map(m => m.name).join(isRTL ? '، ' : ', '),
           })}
         </AppText>
       )}
@@ -203,6 +213,5 @@ const useStyles = makeStyles(colors => ({
   card: { marginHorizontal: spacing.xl, marginBottom: spacing.md },
   footer: { marginTop: spacing.xs, gap: spacing.xxs },
   track: { flex: 1, height: 8, borderRadius: radius.sm, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
-  fill: { position: 'absolute', top: 0, bottom: 0, borderRadius: radius.sm },
-  fillLtr: { left: 0 },
+  fill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: radius.sm },
 }));

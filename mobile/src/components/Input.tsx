@@ -2,7 +2,7 @@ import React, { forwardRef, useState } from 'react';
 import { Pressable, TextInput, TextInputProps, View } from 'react-native';
 import { Eye, EyeOff, LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { HIT_SLOP, MAX_FONT_SCALE, makeStyles, radius, spacing, useColors, useTypography } from '@/theme';
+import { HIT_SLOP, MAX_FONT_SCALE, fontFor, makeStyles, radius, spacing, useColors, useTypography } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 import { Row } from './Row';
@@ -25,14 +25,19 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, InputProps
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const { font } = useTypography();
+  const { font, isRTL } = useTypography();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(!!password);
 
   const verbatim = password || keyboardType === 'email-address';
   // No lineHeight on single-line inputs: on Android (new architecture) a lineHeight,
   // even one later overridden with undefined, can leave the typed text undrawn.
-  const base = font(16);
+  // Email addresses and passwords are Latin whatever the language.
+  const base = verbatim ? fontFor(16) : font(16);
+  const direction = {
+    textAlign: isRTL && (!verbatim || !rest.value) ? 'right' : 'left',
+    writingDirection: isRTL && !verbatim ? 'rtl' : 'ltr',
+  } as const;
   const fontStyle = { fontFamily: base.fontFamily, fontSize: base.fontSize };
 
   return (
@@ -62,7 +67,7 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, InputProps
             onBlur?.(e);
           }}
           {...rest}
-          style={[styles.input, fontStyle]}
+          style={[styles.input, fontStyle, direction]}
         />
         {password ? (
           <Pressable

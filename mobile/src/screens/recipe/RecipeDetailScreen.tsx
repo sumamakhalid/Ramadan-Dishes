@@ -1,13 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Alert, Animated, Pressable, Share, View } from 'react-native';
+import { Alert, Animated, Linking, Pressable, Share, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, Check, ChefHat, Leaf, Minus, Plus, Share2, Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/api/endpoints/events';
 import { ApiError } from '@/api/errors';
 import {
   AppText,
   Button,
   Chip,
+  Emoji,
   EmptyState,
   ErrorState,
   FavoriteButton,
@@ -17,6 +19,7 @@ import {
   Row,
   SpiceIndicator,
   StatusBarIcons,
+  TextLink,
 } from '@/components';
 import { useDeleteMyDish, useDish } from '@/hooks/api';
 import type { RootStackScreenProps } from '@/navigation/types';
@@ -46,7 +49,7 @@ export function RecipeDetailScreen({ navigation, route }: RootStackScreenProps<'
 
   const back = (
     <FloatingButton onPress={() => navigation.goBack()} label={t('common.back')}>
-      <Icon icon={ArrowLeft} size={22} />
+      <Icon icon={ArrowLeft} directional size={22} />
     </FloatingButton>
   );
 
@@ -66,10 +69,12 @@ export function RecipeDetailScreen({ navigation, route }: RootStackScreenProps<'
     );
   }
 
-  const share = () =>
+  const share = () => {
+    trackEvent('share');
     Share.share({
       message: t('recipe.shareMessage', { name: dish.name, time: t('common.minutes', { count: dish.total_time }) }),
     });
+  };
 
   const askToDelete = () =>
     Alert.alert(t('recipe.deleteTitle'), t('recipe.deleteMessage'), [
@@ -136,6 +141,7 @@ export function RecipeDetailScreen({ navigation, route }: RootStackScreenProps<'
         <View style={[styles.sheetEdge, { backgroundColor: bg }]}>
           <View style={[styles.sheet, { paddingBottom: 120 + insets.bottom }]}>
             <RecipeBody dish={dish} ownedIngredientIds={ownedIngredientIds} />
+            {dish.source?.name ? <SourceCredit name={dish.source.name} url={dish.source.url} /> : null}
             {dish.is_mine ? (
               <Button
                 title={t('recipe.delete')}
@@ -188,6 +194,24 @@ export function RecipeDetailScreen({ navigation, route }: RootStackScreenProps<'
           testID="start-cooking"
         />
       </View>
+    </View>
+  );
+}
+
+/** Where the recipe comes from, as a link when there is a page for it. */
+function SourceCredit({ name, url }: { name: string; url: string | null }) {
+  const styles = useStyles();
+  const { t } = useTranslation();
+  const label = t('recipe.source', { name });
+  return (
+    <View style={styles.source}>
+      {url ? (
+        <TextLink label={label} onPress={() => Linking.openURL(url).catch(() => {})} testID="recipe-source" />
+      ) : (
+        <AppText variant="bodySmall" color="muted">
+          {label}
+        </AppText>
+      )}
     </View>
   );
 }
@@ -373,7 +397,7 @@ function IngredientRow({
         <View style={[styles.checkbox, checked && styles.checkboxOn]}>
           {checked ? <Icon icon={Check} size={14} color={colors.onInk} strokeWidth={3.5} /> : null}
         </View>
-        <AppText style={styles.ingredientIcon}>{ingredient.icon ?? '•'}</AppText>
+        <Emoji style={styles.ingredientIcon}>{ingredient.icon ?? '•'}</Emoji>
         <View style={styles.flex}>
           <AppText
             variant="body"
@@ -559,7 +583,8 @@ const useStyles = makeStyles(colors => ({
     borderColor: colors.muted,
   },
   checkboxOn: { backgroundColor: colors.ink, borderColor: colors.ink },
-  ingredientIcon: { fontSize: 21, lineHeight: 28 },
+  source: { marginTop: spacing.xl, alignItems: 'flex-start' },
+  ingredientIcon: { color: colors.text, fontSize: 21, lineHeight: 28 },
   struck: { textDecorationLine: 'line-through', color: colors.muted },
   quantity: { maxWidth: '38%' },
   step: { marginBottom: spacing.xxl },

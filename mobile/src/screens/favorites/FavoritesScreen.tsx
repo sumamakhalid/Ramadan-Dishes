@@ -37,8 +37,8 @@ export function FavoritesScreen({ navigation }: AppTabScreenProps<'Favorites'>) 
           actionLabel={t('auth.login')}
           onAction={() => useAuthStore.getState().leaveGuestMode()}
           secondaryActionLabel={t('auth.signUp')}
-          onSecondaryAction={async () => {
-            await useAuthStore.getState().leaveGuestMode();
+          onSecondaryAction={() => {
+            useAuthStore.getState().leaveGuestMode();
             setTimeout(() => navigation.navigate('SignUp'), 50);
           }}
         />
@@ -97,7 +97,7 @@ function FavoritesList({
       keyExtractor={item => String(item.id)}
       ListHeaderComponent={header}
       ListEmptyComponent={empty}
-      columnWrapperStyle={[styles.column, { flexDirection: 'row' }]}
+      columnWrapperStyle={styles.column}
       contentContainerStyle={styles.content}
       onEndReachedThreshold={0.4}
       onEndReached={() => query.hasNextPage && !query.isFetchingNextPage && query.fetchNextPage()}
@@ -142,7 +142,12 @@ const useStyles = makeStyles(colors => ({
   header: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xl },
   content: { paddingBottom: spacing.xxxl, flexGrow: 1 },
   padded: { paddingHorizontal: spacing.xl },
-  column: { justifyContent: 'space-between', paddingHorizontal: spacing.xl, marginBottom: spacing.xxl },
+  column: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.xl,
+    marginBottom: spacing.xxl,
+  },
   card: { width: '48%' },
   heart: {
     width: 40,

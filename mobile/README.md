@@ -1,7 +1,8 @@
 # Ramadan Dishes — Mobile app
 
 Android app in React Native CLI (TypeScript) for the "Ramadan Dishes" Pakistani recipe API in `../backend`.
-The app is in English only.
+The app is in English and Urdu (right to left). Texts live in `src/i18n/locales`; both files need the same keys.
+Every screen writes its layout for left-to-right, and `makeStyles` mirrors it in Urdu.
 
 ## Requirements
 

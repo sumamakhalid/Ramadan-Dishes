@@ -2,13 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /** All AsyncStorage keys used by the app, in one place. */
 export const StorageKeys = {
-  guestMode: 'rd.guestMode',
+  language: 'rd.language',
+  suggestionHistory: 'rd.suggestionHistory',
   cachedUser: 'rd.cachedUser',
   guestRecentDishIds: 'rd.guestRecentDishIds',
   kitchen: 'rd.kitchen',
   recentSearches: 'rd.recentSearches',
   settings: 'rd.settings',
-  onboardingDone: 'rd.onboardingDone',
   interests: 'rd.interests',
   aboutYou: 'rd.aboutYou',
   personalDetails: 'rd.personalDetails',
