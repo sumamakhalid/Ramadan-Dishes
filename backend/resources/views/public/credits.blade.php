@@ -46,6 +46,16 @@
         <li>Roti: <a href="https://commons.wikimedia.org/wiki/File:Chapati-1.jpg">photo</a> by safaritravelplus, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         <li>Keema Naan: <a href="https://commons.wikimedia.org/wiki/File:Stuffed_Tandoori_Naan.jpg">photo</a> by Lillottama, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Dum ka Keema: <a href="https://commons.wikimedia.org/wiki/File:Keema_Curry_and_Naan_in_Aichi_Halal_Bazaar.jpg">photo</a> by Kyu3a, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Pakora: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Pakora_%26_sauce.jpg">photo</a> by Review Roamer, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chana Chaat: <a href="https://commons.wikimedia.org/wiki/File:Chole_Chaat.jpg">photo</a> by Arzina Hossain, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Kala Chana Chaat: <a href="https://commons.wikimedia.org/wiki/File:Kala_chana_chat(Black_pea_Chat).jpg">photo</a> by SamunderSinghBohriya, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Mixed Plate Chaat: <a href="https://commons.wikimedia.org/wiki/File:Moghul_aloo_papri_chaat_(3520800408).jpg">photo</a> by Krista, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Chicken Paratha Roll: <a href="https://commons.wikimedia.org/wiki/File:Kaati_roll.jpg">photo</a> by Dhanwanthkurup, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Cheese Samosa: <a href="https://commons.wikimedia.org/wiki/File:Samosa_Kentang.jpg">photo</a> by Miss Izzah, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Gola Kabab: <a href="https://commons.wikimedia.org/wiki/File:Gola_Kabab.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Lahori Fried Fish: <a href="https://commons.wikimedia.org/wiki/File:Lahori_Fish_Fry.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Instant Jalebi: <a href="https://commons.wikimedia.org/wiki/File:Jalebi_-_Served_in_a_Plate.JPG">photo</a> by Lion.harvinder, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Caramel Custard: <a href="https://commons.wikimedia.org/wiki/File:Japanese_Caramel_Custard_Pudding,_Purin,_Flan.jpg">photo</a> by Clairenguyen23, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
