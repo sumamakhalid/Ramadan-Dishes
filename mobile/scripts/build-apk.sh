@@ -3,7 +3,7 @@
 # Signed with the debug key: for testing only, not for the Play Store.
 #
 # Usage: npm run apk                                   phone and Mac on the same Wi-Fi
-#        npm run apk -- https://example.onrender.com   use a server that is online
+#        npm run apk -- https://ramadan-dishes-bf6c.onrender.com   use a server that is online
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
