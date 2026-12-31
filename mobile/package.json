@@ -14,6 +14,7 @@
     "android:emu": "bash scripts/run-android.sh",
     "postinstall": "patch-package",
     "android:device": "bash scripts/run-android.sh",
+    "apk": "bash scripts/build-apk.sh",
     "icons": "node scripts/generate-app-icons.js"
   },
   "dependencies": {

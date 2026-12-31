@@ -42,6 +42,9 @@ services:
         value: log
       - key: CONTACT_EMAIL
         sync: false
-      # Ask the Chef; key from console.groq.com, entered in the Render dashboard.
-      - key: GROQ_API_KEY
+      # Admin panel login (/admin), created on the first start. Entered in the dashboard.
+      - key: ADMIN_EMAIL
         sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Ask the Chef needs GROQ_API_KEY (console.groq.com); add it in the dashboard later.
