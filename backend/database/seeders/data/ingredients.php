@@ -220,4 +220,13 @@ return [
     ['garlic-powder', 'Garlic Powder', 'spices', '🧄', false, false],
     ['rice-flour', 'Rice Flour', 'grains_dairy', '🍚', false, false],
     ['olives', 'Olives', 'other', '🫒', false, false],
+    ['five-spice', 'Chinese Five Spice', 'spices', '🌟', false, false],
+    ['white-pepper', 'White Pepper', 'spices', '⚪', false, false],
+    ['potato-starch', 'Potato Starch', 'grains_dairy', '🥔', false, false],
+    ['pizza-sauce', 'Pizza Sauce', 'other', '🍕', false, false],
+    ['oyster-sauce', 'Oyster Sauce', 'other', '🍶', false, false],
+    ['worcestershire-sauce', 'Worcestershire Sauce', 'other', '🍶', false, false],
+    ['sev', 'Sev Nimco', 'other', '🥨', false, false],
+    ['sweet-potato', 'Sweet Potato', 'vegetables', '🍠', false, false],
+    ['wonton-wrappers', 'Wonton Wrappers', 'other', '🥟', false, false],
 ];

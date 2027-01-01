@@ -15,7 +15,8 @@ class DishSeeder extends Seeder
 {
     private const CATEGORY_FILES = ['ramadan'];
 
-    public function run(DishImageService $images): void
+    /** @param  list<string>|null  $only  slugs to seed; null seeds every dish */
+    public function run(DishImageService $images, ?array $only = null): void
     {
         $categoryIds = Category::pluck('id', 'slug');
         $ingredientIds = Ingredient::pluck('id', 'slug');
@@ -24,10 +25,23 @@ class DishSeeder extends Seeder
 
         foreach (self::CATEGORY_FILES as $file) {
             foreach (require __DIR__."/data/dishes/{$file}.php" as $data) {
+                if ($only !== null && ! in_array($data['slug'], $only, true)) {
+                    continue;
+                }
+
                 $data += ($labels[$data['slug']] ?? []) + ['cuisine' => 'pakistani', 'foods' => []];
                 DB::transaction(fn () => $this->seedDish($data, $categoryIds->all(), $ingredientIds->all(), $images, $colors[$data['categories'][0]]));
             }
         }
+    }
+
+    /** @return list<string> in the order the dishes were added to the files */
+    public static function slugs(): array
+    {
+        return array_merge(...array_map(
+            fn (string $file) => array_column(require __DIR__."/data/dishes/{$file}.php", 'slug'),
+            self::CATEGORY_FILES,
+        ));
     }
 
     private function seedDish(array $data, array $categoryIds, array $ingredientIds, DishImageService $images, string $color): void

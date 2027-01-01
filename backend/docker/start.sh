@@ -23,8 +23,8 @@ php artisan optimize --no-interaction
 # The commands above run as root; the web server needs to write here.
 chown -R www-data:www-data storage bootstrap/cache
 
-# First start only: adds the dishes, photos and admin account. It takes a few minutes on
-# the free plan, so the web server starts meanwhile and the dishes appear as they are added.
+# First start: adds the dishes, photos and admin account. After an update: adds the dishes
+# that are new in it. It takes a few minutes on the free plan, so the web server starts meanwhile and the dishes appear as they are added.
 runuser -u www-data -- php artisan app:first-setup --no-interaction &
 
 exec apache2-foreground
