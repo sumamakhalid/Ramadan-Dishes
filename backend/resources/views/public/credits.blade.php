@@ -138,6 +138,18 @@
         <li>Bohri Chicken Cutlets: <a href="https://commons.wikimedia.org/wiki/File:Chicken_cutlets.jpg">photo</a> by nayeli, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
         <li>Special Crispy Fried Fish: <a href="https://commons.wikimedia.org/wiki/File:Crispy_Fried_Fish_Portions_(Red_Fish).jpg">photo</a> by Uthman salma, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         <li>Beijing Beef Rice Bowl: <a href="https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg">photo</a> by Memoryboylove, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Aloo Potli Samosa: <a href="https://commons.wikimedia.org/wiki/File:Fried_Sweet_Modak.jpg">photo</a> by Yakshitha, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Taiwanese Fried Chicken Steak: <a href="https://commons.wikimedia.org/wiki/File:Crispy_Chicken_Schnitzel_with_Fries.jpg">photo</a> by Sannidhishetty, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Cheesy Hash Browns: <a href="https://commons.wikimedia.org/wiki/File:Tim_Hortons_hash_browns.jpg">photo</a> by Fumikas Sagisavas, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Keema Calzone: <a href="https://commons.wikimedia.org/wiki/File:Calzone_01.jpg">photo</a> by TELLURIDE 749, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Vegetable Seekh Kabab: <a href="https://commons.wikimedia.org/wiki/File:Veg_Seekh_kebab.jpg">photo</a> by Meghana Mohanty, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Kurkuri Bhindi: <a href="https://commons.wikimedia.org/wiki/File:Crispy_Spiced_Indian_Okra_Fries_(Kurkuri_Bhindi).jpg">photo</a> by Compassfoodie, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Shakarparay: <a href="https://commons.wikimedia.org/wiki/File:Shakarpara_or_Khurma.JPG">photo</a> by Peppergarlickitchen, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Makki ki Roti: <a href="https://commons.wikimedia.org/wiki/File:Makki_ki_Roti_04.jpg">photo</a> by Rigourfigure, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Lentil Soup: <a href="https://commons.wikimedia.org/wiki/File:Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg">photo</a> by Andy Li, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Keema Stuffed Capsicum: <a href="https://commons.wikimedia.org/wiki/File:Mince_and_rice_stuffed_capsicums,_2025.jpg">photo</a> by Chris Olszewski, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Katsu Chicken Burger: <a href="https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_sandwich_with_cucumber_slaw_and_gochujang,_plus_French_fries_-_Cambridge,_MA.jpg">photo</a> by Daderot, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Malai Boti Stuffed Paratha: <a href="https://commons.wikimedia.org/wiki/File:Aloo_Paratha_(96238).jpg">photo</a> by Gannu03, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
