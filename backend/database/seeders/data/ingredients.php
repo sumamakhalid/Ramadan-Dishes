@@ -229,4 +229,7 @@ return [
     ['sev', 'Sev Nimco', 'other', '🥨', false, false],
     ['sweet-potato', 'Sweet Potato', 'vegetables', '🍠', false, false],
     ['wonton-wrappers', 'Wonton Wrappers', 'other', '🥟', false, false],
+    ['mixed-pickle', 'Mixed Pickle', 'other', '🥫', false, false],
+    ['gochujang', 'Gochujang', 'other', '🌶️', false, false],
+    ['bbq-sauce', 'BBQ Sauce', 'other', '🍖', false, false],
 ];
