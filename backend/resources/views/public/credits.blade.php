@@ -195,6 +195,15 @@
         <li>Oats Cutlets: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_cutlet_and_Chutney.jpg">photo</a> by Reshmi R S, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Lauki Kabab: <a href="https://commons.wikimedia.org/wiki/File:Kerala_Style_Vegetable_Cutlet.jpg">photo</a> by Ganesh Mohan T, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Kala Chana Kabab: <a href="https://commons.wikimedia.org/wiki/File:Feast_of_Veg_Kebabs.jpg">photo</a> by Kabirsabri, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Haray Bharay Nuggets: <a href="https://commons.wikimedia.org/wiki/File:Hara_bhara_kabab.JPG">photo</a> by Milanography, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Paneer Croquettes: <a href="https://commons.wikimedia.org/wiki/File:Paneer_Pakora_-_Cottage_Cheese_Fritters.jpg">photo</a> by Vidurmayor, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Stuffed Shami Kabab: <a href="https://commons.wikimedia.org/wiki/File:Chicken_shami_kebab_with_mint_chutney.jpg">photo</a> by Cloud2225, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Dynamite Chicken: <a href="https://commons.wikimedia.org/wiki/File:Dry_Chilli_Chicken_(15912782091).jpg">photo</a> by Yummy O Yummy, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Chicken Keema Potato Cutlets: <a href="https://commons.wikimedia.org/wiki/File:Potato_Cutlets.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Mexican Rolls: <a href="https://commons.wikimedia.org/wiki/File:Golden_Vegetable_Spring_Rolls_Served_with_Dipping_Sauce.jpg">photo</a> by Srujanabotcha, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Cheese Half Moon: <a href="https://commons.wikimedia.org/wiki/File:Yank_Sing_Chicken_Curry_Puff_Pastry_(15271515224).jpg">photo</a> by Willis Lam, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li>Rainbow Sandwich: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Sandwich_2.jpg">photo</a> by Ganesh Mohan T, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Butter Chicken Potli Samosa: <a href="https://commons.wikimedia.org/wiki/File:Fried_Sweet_Modak_2.jpg">photo</a> by Yakshitha, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
