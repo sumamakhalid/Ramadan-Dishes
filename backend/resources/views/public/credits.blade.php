@@ -175,6 +175,16 @@
         <li>Fish Kebab: <a href="https://commons.wikimedia.org/wiki/File:Fish_Kebab.jpg">photo</a> by Dolon Prova, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Cold Chicken Sandwich: <a href="https://commons.wikimedia.org/wiki/File:Sandwich_with_cucumber_and_cheese.jpg">photo</a> by Flygklubben, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Pizza Fries: <a href="https://commons.wikimedia.org/wiki/File:LoadedCheeseFries_C2Cafe_Mumbai.jpg">photo</a> by Shah Naisargi, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Aatishi Tandoori Boti Roll: <a href="https://commons.wikimedia.org/wiki/File:Chicken-kathi-roll-recipe.jpg">photo</a> by Vivekpat30, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Cheesy Noodles: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Maggi_4.jpg">photo</a> by Gannu03, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Masala Crackers: <a href="https://commons.wikimedia.org/wiki/File:Masala_Mathri.JPG">photo</a> by Mdsmds0, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Stuffed Chili Rolls: <a href="https://commons.wikimedia.org/wiki/File:Jalapeño_poppers.jpg">photo</a> by Drpoulette, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Lacha Chicken Pakora: <a href="https://commons.wikimedia.org/wiki/File:Crispy_Spiced_Indian_Chicken_Pakora_Snack_with_Fresh_Onion_Rings_and_Lime.jpg">photo</a> by Compassfoodie, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Tikka Parcels: <a href="https://commons.wikimedia.org/wiki/File:Chicken_puff_pastry.jpg">photo</a> by Cloud2225, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Pinwheel Samosa: <a href="https://commons.wikimedia.org/wiki/File:Bhakarwadi_Up-Close.jpg">photo</a> by DL22YAY, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Bakery Style Egg Rolls: <a href="https://commons.wikimedia.org/wiki/File:20220907_kroketten.jpg">photo</a> by Ziko van Dijk, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Potato Croquettes: <a href="https://commons.wikimedia.org/wiki/File:2024-11-01_Oesterzwam_kroketten.jpg">photo</a> by Ziko, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Patty Kabab: <a href="https://commons.wikimedia.org/wiki/File:Chicken_cutlets.jpg">photo</a> by nayeli @ nyam.ru, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
