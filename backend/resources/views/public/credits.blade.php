@@ -185,6 +185,16 @@
         <li>Bakery Style Egg Rolls: <a href="https://commons.wikimedia.org/wiki/File:20220907_kroketten.jpg">photo</a> by Ziko van Dijk, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Chicken Potato Croquettes: <a href="https://commons.wikimedia.org/wiki/File:2024-11-01_Oesterzwam_kroketten.jpg">photo</a> by Ziko, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Chicken Patty Kabab: <a href="https://commons.wikimedia.org/wiki/File:Chicken_cutlets.jpg">photo</a> by nayeli @ nyam.ru, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+        <li>Chicken Chikar Cholay: <a href="https://commons.wikimedia.org/wiki/File:Lahori_Murgh_Cholay.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Spicy Fish Croquettes: <a href="https://commons.wikimedia.org/wiki/File:Fish_cutlets_(15882929395).jpg">photo</a> by goanfishcurryrice3, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li>Mix Vegetable Kabab: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Cutlet_From_India.jpg">photo</a> by Ntarch, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Cream Fruit Chaat: <a href="https://commons.wikimedia.org/wiki/File:Fruit_salad_in_vanila_ice_cream.jpg">photo</a> by REVATHY, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Egg Cheese Patties: <a href="https://commons.wikimedia.org/wiki/File:Egg_puffs_of_Kerala.jpg">photo</a> by Vis M, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Firecracker Prawns: <a href="https://commons.wikimedia.org/wiki/File:Fried_shrimp_rolls_(48393592001).jpg">photo</a> by Raita Futo, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Kadhi Chaat: <a href="https://commons.wikimedia.org/wiki/File:Kadhi_pakoda.jpg">photo</a> by JugnuD8537, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li>Oats Cutlets: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_cutlet_and_Chutney.jpg">photo</a> by Reshmi R S, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Lauki Kabab: <a href="https://commons.wikimedia.org/wiki/File:Kerala_Style_Vegetable_Cutlet.jpg">photo</a> by Ganesh Mohan T, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Kala Chana Kabab: <a href="https://commons.wikimedia.org/wiki/File:Feast_of_Veg_Kebabs.jpg">photo</a> by Kabirsabri, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
