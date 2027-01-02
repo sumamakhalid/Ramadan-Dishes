@@ -164,6 +164,17 @@
         <li>Besan ki Roti: <a href="https://commons.wikimedia.org/wiki/File:Missi_Roti_With_Achar_And_Lassi....!.jpg">photo</a> by Ashpreet.213, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Grilled Pizza Sandwich: <a href="https://commons.wikimedia.org/wiki/File:Grilled_Chicken_and_Cheese_Sandwich.jpg">photo</a> by Rangan Datta Wiki, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Moong Daal Chaat: <a href="https://commons.wikimedia.org/wiki/File:Moong_Chaat.JPG">photo</a> by Anamika Vajpai, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Chicken Buns: <a href="https://commons.wikimedia.org/wiki/File:Stuffed_Chicken_Bun.jpg">photo</a> by VVPriya, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Homemade Chicken Noodles: <a href="https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup_-_Massachusetts_2.jpg">photo</a> by Daderot, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Chicken Tikka Shawarma Wrap: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg">photo</a> by Andy Li, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Vegetable Kabab Gravy: <a href="https://commons.wikimedia.org/wiki/File:Kofta_Curry.JPG">photo</a> by Miansari66, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>White Sauce Cutlets: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Cutlet_001.jpg">photo</a> by Ocdp, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Afghani Fateer Piyaz: <a href="https://commons.wikimedia.org/wiki/File:Afghan-Bolani.jpg">photo</a> by ANBI, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li>Afghani Fateer Keema: <a href="https://commons.wikimedia.org/wiki/File:Bolani.jpg">photo</a> by Tunshi, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Greek Chicken Gyro: <a href="https://commons.wikimedia.org/wiki/File:20240511_Chicken_Gyros_Restaurant_Elia_anagoria.jpg">photo</a> by Anagoria, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Fish Kebab: <a href="https://commons.wikimedia.org/wiki/File:Fish_Kebab.jpg">photo</a> by Dolon Prova, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Cold Chicken Sandwich: <a href="https://commons.wikimedia.org/wiki/File:Sandwich_with_cucumber_and_cheese.jpg">photo</a> by Flygklubben, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Pizza Fries: <a href="https://commons.wikimedia.org/wiki/File:LoadedCheeseFries_C2Cafe_Mumbai.jpg">photo</a> by Shah Naisargi, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
     </ul>
 
     <p class="muted"><a href="{{ route('privacy') }}">Privacy policy</a></p>
